@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -32,7 +32,7 @@ input,textarea,select{font:inherit;color:var(--ink);background:var(--card);borde
 input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
 label.fl{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-bottom:6px}
 .pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-#bar{flex:none;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;background:var(--card);border-bottom:1px solid var(--line);padding-block:10px}
+#bar{flex:none;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;background:var(--card);border-bottom:1px solid var(--line);padding-block:10px;overflow-anchor:none}
 .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:18px}
 .brand i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--green);color:#fff;font-family:var(--px);font-size:9px;font-style:normal}
 .brand em{font-style:normal;font-size:12.5px;color:var(--faint);font-weight:400}
@@ -48,7 +48,7 @@ label.fl{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-
 .seg button+button{border-left:1px solid var(--line)}
 .seg button.on{background:var(--green);color:#fff}
 @media (prefers-color-scheme:dark){.seg button.on{color:#0f1411}}
-#hud{flex:none;display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-block:6px;border-bottom:1px solid var(--line);background:var(--card2)}
+#hud{flex:none;display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-block:6px;border-bottom:1px solid var(--line);background:var(--card2);overflow-anchor:none}
 #task{font-size:15px;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--mint);color:var(--green2)}
 #task.urgent{background:#fdecdf;color:#9a4a18;border:1px solid var(--amber)}
 @media (prefers-color-scheme:dark){#task.urgent{background:#33210f;color:#f0b27a}}
@@ -57,21 +57,21 @@ label.fl{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-
 #goto button{position:relative}
 .badge{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;border-radius:999px;background:var(--sig);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px}
 #main{flex:1;min-height:0;display:flex;gap:16px;padding-block:8px 0;overflow:hidden}
-#mapwrap{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;overflow-anchor:none}
+#mapwrap{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:0;overflow:auto;overflow-anchor:auto}
 canvas#cv{display:block;max-width:100%;height:auto;image-rendering:pixelated;border-radius:12px;border:1px solid var(--line);background:#2f3a33}
-#boardwrap{flex:1;min-width:0;overflow-y:auto;padding-right:4px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;overflow-anchor:none}
-#dock{flex:none;background:var(--card);border-top:1px solid var(--line);padding-block:10px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#boardwrap{flex:1;min-width:0;overflow-y:auto;padding-right:4px;overflow-anchor:auto}
+#dock{flex:none;background:var(--card);border-top:1px solid var(--line);padding-block:10px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;flex-wrap:wrap;overflow-anchor:none}
 #dock .q{font-size:15px;font-weight:500;flex:1;min-width:150px}
 #dock .q em{font-style:normal;color:var(--faint);font-weight:400;font-size:13.5px;display:block}
 .react{display:flex;gap:8px}
 .react button{font-size:17px;padding:9px 14px;display:flex;align-items:center;gap:7px;line-height:1}
 .react button span{font-size:14px;font-weight:700}
 .react button.hand.on{background:var(--amber);border-color:var(--amber);color:#fff}
-#mask{position:fixed;inset:0;background:rgba(12,18,14,.6);display:grid;place-items:center;padding:16px;z-index:40;overflow-anchor:none}
+#mask{position:fixed;inset:0;background:rgba(12,18,14,.6);display:grid;place-items:center;padding:16px;z-index:40}
 #mask[hidden]{display:none}
-.sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;width:min(620px,100%);max-height:min(88vh,780px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;overflow-anchor:none;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;width:min(620px,100%);max-height:min(88vh,780px);overflow-y:auto;overflow-anchor:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .sheet.wide{width:min(880px,100%)}
-.sheet .top{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:15px 18px;display:flex;align-items:center;gap:12px;z-index:2}
+.sheet .top{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:15px 18px;display:flex;align-items:center;gap:12px;z-index:2;overflow-anchor:none}
 .sheet .top h3{font-size:19px;flex:1}
 .sheet .top .sub{font-size:13.5px;color:var(--faint);font-weight:400}
 .in{padding:18px;display:flex;flex-direction:column;gap:15px}
@@ -145,19 +145,28 @@ canvas#cv{display:block;max-width:100%;height:auto;image-rendering:pixelated;bor
 .addr .lb{font-size:13px;font-weight:700;color:var(--green2);letter-spacing:.06em}
 .addr .ad{font-size:clamp(20px,4.2vw,30px);font-weight:700;color:var(--green2);word-break:break-all;margin-top:6px;line-height:1.25}
 .addr .cd{font-family:var(--px);font-size:clamp(18px,4vw,26px);color:var(--green2);margin-top:10px;letter-spacing:.06em}
-.stage{position:fixed;inset:0;background:var(--green);z-index:60;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:6vh 6vw;color:#fff}
+.qrbox{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.qrframe{display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.1);flex:none}
+.qrcanvas{display:block;width:168px;height:168px;aspect-ratio:1/1;image-rendering:pixelated}
+.qrcanvas.lg{width:240px;height:240px}
+.qrcanvas.sm{width:128px;height:128px}
+.qrcanvas.stage-qr{width:172px;height:172px}
+.qrcap{font-size:12.5px;color:var(--green2);word-break:break-all;max-width:100%;line-height:1.4}
+.stage{position:fixed;inset:0;background:var(--green);z-index:60;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:6vh 6vw;color:#fff;overflow-y:auto;overflow-anchor:auto}
 .stage[hidden]{display:none}
 .stage .sq{font-size:clamp(28px,6.5vw,62px);font-weight:700;line-height:1.3}
 .stage .sm2{font-size:15px;color:#bcd8c9;letter-spacing:.08em;font-weight:700}
 .stage .srow{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 .stage .big2{font-family:var(--px);font-size:clamp(26px,6vw,54px);color:#ffe29a}
-.stage .join{background:rgba(255,255,255,.12);border-radius:16px;padding:18px 24px}
+.stage .join{background:rgba(255,255,255,.12);border-radius:16px;padding:18px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.stage .join-txt{flex:1;min-width:220px}
 .stage .join .u{font-size:clamp(20px,4.6vw,40px);font-weight:700;word-break:break-all}
 .stage .join .c{font-family:var(--px);font-size:clamp(18px,4vw,30px);color:#ffe29a;margin-top:8px}
 .ovl{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(14,20,16,.9);color:#fff;font-size:14px;padding:7px 15px;border-radius:999px;white-space:nowrap;pointer-events:none}
 ol.steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--muted)}
 ol.steps b{color:var(--ink)}
 code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+[data-anchor]{scroll-margin-top:72px}
 @media (max-width:900px){.grid{grid-template-columns:1fr}#main{padding-inline:0}.row2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -168,13 +177,15 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;backgrou
 #coach .cal{position:absolute;max-width:280px;font-size:15px;line-height:1.5;color:#f3f7f0;text-shadow:0 1px 4px rgba(0,0,0,.75);pointer-events:none}
 #coach .cal b{color:#9ee7bd}
 #coach .arw{position:absolute;color:#8fe0b4;font-size:20px;line-height:1;pointer-events:none}
-#coach .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overflow-anchor:none;
+#coach .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);max-height:88vh;overflow-y:auto;overflow-anchor:auto;
   background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
 #coach .mid h3{font-size:21px;margin-bottom:6px}
 #coach .mid>p{font-size:15px;color:var(--muted)}
 #coach .mid ol{margin:15px 0 0;padding-left:1.25em;display:flex;flex-direction:column;gap:11px;font-size:15.5px;color:var(--muted)}
 #coach .mid ol b{color:var(--ink)}
 #coach .code{margin-top:16px;background:var(--mint);border-radius:12px;padding:14px;text-align:center}
+#coach .code-wrap{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+#coach .code-wrap .code{margin-top:0;flex:1;min-width:210px}
 #coach .code .lb{font-size:12.5px;color:var(--green2);font-weight:700;letter-spacing:.04em}
 #coach .code .v{font-family:var(--px);font-size:clamp(13px,2.6vw,19px);color:var(--green);margin-top:7px;word-break:break-all;line-height:1.5}
 #coach .mid .row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -218,6 +229,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;backgrou
 
 <script src="https://unpkg.com/mqtt@5/dist/mqtt.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script>
 (function(){
 'use strict';
@@ -246,7 +258,11 @@ var POOL={0:['책임 주체가 불분명한 게 문제예요','누가 책임지�
  g:['기준이 명확하지 않은 게 문제 같아요','시간이 부족한 게 가장 큰 이유 같아요','소통이 부족한 게 원인 같아요','잘 모르겠어요']};
 var STOP={'그리고':1,'하지만':1,'저는':1,'제가':1,'우리':1,'그냥':1,'정말':1,'너무':1,'조금':1,'같아요':1,'같습니다':1,'생각':1,'합니다':1,'해요':1,'모르겠어':1,'모르겠':1,'있어':1,'없어':1,'한다':1,'된다':1,'대해':1,'위해':1};
 
-/* ───────── 방 주소 ───────── */
+/* ───────── 방 주소 ─────────
+   학생은 링크·QR·코드 중 편한 방법으로 들어옵니다.
+   ① 수업 링크 / QR  …/?r=keystone13  ← 사이버캠퍼스 공지·단톡방·QR 스캔으로 바로 입장
+   ② 주소 + 코드     주소만 치고 들어오면 코드(KEYSTONE13) 입력 화면
+   ③ 다시 오기       한 번 들어온 사람은 주소만 열면 같은 수업으로 자동 입장          */
 var DEFROOM='KEYSTONE13';
 function roomFromUrl(){ var m=/[?&]r=([A-Za-z0-9\-]+)/.exec(location.search); return m?m[1].toUpperCase():'' }
 var ROOM=roomFromUrl()||lsGet('bis-room')||'';
@@ -272,63 +288,199 @@ function fresh(){
     players:{}};
 }
 var S=fresh(), ME='', HOST=false, NET='init', MEP=null;
-var ui={scene:'hall',mode:'map',modal:null,conf:null,sv1:null,sv2:null,bots:false,nick:'',look:null};
+var ui={scene:'hall',mode:'map',modal:null,lastModal:null,conf:null,sv1:null,sv2:null,bots:false,nick:'',look:null,qrCustom:''};
 
-/* ───────── 스크롤 보존 상태 ───────── */
-var scrollHoldUntil=0, touchingScroll=false, pendingPaint=false;
-var savedScroll={boardwrap:0,sheet:0,mapwrap:0};
-function markScrolling(ms){
-  scrollHoldUntil=Math.max(scrollHoldUntil,now()+(ms||350));
+/* ───────── QR코드 생성 · 갱신 · 다운로드 ───────── */
+function qrDefault(){
+  return onWeb()?joinUrl():(ROOM||DEFROOM);
 }
-function isUserScrolling(){
-  return touchingScroll||now()<scrollHoldUntil;
+function qrTarget(){
+  var c=String(ui.qrCustom||'').trim();
+  return c||qrDefault();
 }
-function captureScroll(){
-  var bw=$('#boardwrap'), mw=$('#mapwrap'), sh=$('#mask .sheet');
-  if(bw)savedScroll.boardwrap=bw.scrollTop;
-  if(mw)savedScroll.mapwrap=mw.scrollTop;
-  if(sh)savedScroll.sheet=sh.scrollTop;
+function drawQRToCanvas(cvEl,text,pxSize,exactPx){
+  if(!cvEl)return false;
+  var val=String(text||'').trim()||qrDefault();
+  var sz=pxSize||parseInt(cvEl.getAttribute('data-qrsz'),10)||parseInt(cvEl.getAttribute('width'),10)||168;
+  var dpr=exactPx?1:Math.min(2,window.devicePixelRatio||1);
+  var outSz=Math.round(sz*dpr);
+  if(cvEl.dataset.qrVal===val&&cvEl.width===outSz&&cvEl.height===outSz)return true;
+  cvEl.width=outSz; cvEl.height=outSz;
+  var g=cvEl.getContext('2d');
+  g.fillStyle='#ffffff'; g.fillRect(0,0,outSz,outSz);
+  if(typeof window.qrcode==='function'){
+    try{
+      if(typeof TextEncoder!=='undefined'){
+        window.qrcode.stringToBytes=function(s){return Array.prototype.slice.call(new TextEncoder().encode(s))};
+      }
+      var qr=window.qrcode(0,'M');
+      qr.addData(val,'Byte');
+      qr.make();
+      var cnt=qr.getModuleCount(), quiet=2, total=cnt+quiet*2;
+      var cell=Math.floor(outSz/total);
+      if(cell<1)cell=1;
+      var used=cell*total, ox=Math.floor((outSz-used)/2), oy=ox;
+      g.fillStyle='#111111';
+      for(var r=0;r<cnt;r++){
+        for(var c=0;c<cnt;c++){
+          if(qr.isDark(r,c))g.fillRect(ox+(c+quiet)*cell,oy+(r+quiet)*cell,cell,cell);
+        }
+      }
+      cvEl.dataset.qrVal=val;
+      return true;
+    }catch(err){}
+  }
+  g.fillStyle='#22342c';
+  g.font='700 '+Math.round(13*dpr)+'px "Noto Sans KR",sans-serif';
+  g.textAlign='center'; g.textBaseline='middle';
+  g.fillText('QR 생성 대기 중',outSz/2,outSz/2-10*dpr);
+  g.font='500 '+Math.round(11*dpr)+'px "Noto Sans KR",sans-serif';
+  g.fillText(ROOM||DEFROOM,outSz/2,outSz/2+12*dpr);
+  return false;
 }
-function applyScrollNow(){
-  var bw=$('#boardwrap'), mw=$('#mapwrap'), sh=$('#mask .sheet');
-  if(bw&&bw.scrollTop!==savedScroll.boardwrap)bw.scrollTop=savedScroll.boardwrap;
-  if(mw&&mw.scrollTop!==savedScroll.mapwrap)mw.scrollTop=savedScroll.mapwrap;
-  if(sh&&sh.scrollTop!==savedScroll.sheet)sh.scrollTop=savedScroll.sheet;
+function renderAllQRs(root){
+  var scope=root||document;
+  var els=scope.querySelectorAll('canvas[data-qr]'), i, val, sz;
+  for(i=0;i<els.length;i++){
+    val=els[i].getAttribute('data-qr')||qrTarget();
+    sz=parseInt(els[i].getAttribute('data-qrsz'),10)||parseInt(els[i].getAttribute('width'),10)||168;
+    drawQRToCanvas(els[i],val,sz,false);
+  }
 }
-function restoreScroll(){
-  applyScrollNow();
-  requestAnimationFrame(function(){
-    applyScrollNow();
-    requestAnimationFrame(applyScrollNow);
-  });
+function syncAllQRs(){
+  var val=qrTarget(), els=document.querySelectorAll('canvas[data-qr]'), i, sz;
+  for(i=0;i<els.length;i++){
+    els[i].setAttribute('data-qr',val);
+    sz=parseInt(els[i].getAttribute('data-qrsz'),10)||parseInt(els[i].getAttribute('width'),10)||168;
+    drawQRToCanvas(els[i],val,sz,false);
+  }
+  var caps=document.querySelectorAll('[data-qrcap]');
+  for(i=0;i<caps.length;i++)caps[i].textContent=val;
+}
+function downloadQR(text){
+  var val=String(text||qrTarget()).trim();
+  if(!val){toast('QR로 만들 값이 없습니다');return}
+  var c=document.createElement('canvas');
+  var ok=drawQRToCanvas(c,val,512,true);
+  if(!ok){toast('QR 라이브러리를 불러오지 못했습니다');return}
+  try{
+    var a=document.createElement('a');
+    a.href=c.toDataURL('image/png');
+    a.download='말하기전에-QR-'+(ROOM||'CLASS')+'.png';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    toast('QR 이미지를 저장했어요');
+  }catch(e){ toast('QR 이미지를 저장하지 못했습니다') }
 }
 
-document.addEventListener('scroll',function(e){
-  var t=e.target;
-  if(t&&t.id==='boardwrap')savedScroll.boardwrap=t.scrollTop;
-  else if(t&&t.id==='mapwrap')savedScroll.mapwrap=t.scrollTop;
-  else if(t&&t.classList&&t.classList.contains('sheet'))savedScroll.sheet=t.scrollTop;
-  markScrolling(320);
-},true);
-document.addEventListener('wheel',function(){ markScrolling(350) },{passive:true});
-document.addEventListener('touchstart',function(){ touchingScroll=true; markScrolling(500) },{passive:true});
-document.addEventListener('touchmove',function(){ touchingScroll=true; markScrolling(500) },{passive:true});
-document.addEventListener('touchend',function(){
-  touchingScroll=false;
-  markScrolling(450);
-  if(pendingPaint){ pendingPaint=false; setTimeout(function(){ if(!isUserScrolling())paint() },380) }
-},{passive:true});
-document.addEventListener('touchcancel',function(){
-  touchingScroll=false;
-  markScrolling(350);
-},{passive:true});
+/* ───────── 스크롤 앵커링 (Scroll Anchoring) ─────────
+   동적 목록 갱신(답변·게시판·질문함·QR 렌더링·섹션 높이 변화) 및 innerHTML 재렌더 시
+   현재 보고 있던 기준 요소(data-anchor)의 화면 내 상대 위치를 유지합니다.          */
+function stickyOffset(sc){
+  if(!sc)return 0;
+  var top=sc.querySelector('.top');
+  return top?top.getBoundingClientRect().height:0;
+}
+function findAnchor(sc,key){
+  if(!sc||!key)return null;
+  var nodes=sc.querySelectorAll('[data-anchor]'), i;
+  for(i=0;i<nodes.length;i++) if(nodes[i].getAttribute('data-anchor')===key)return nodes[i];
+  return null;
+}
+function captureScroll(sc){
+  if(!sc)return null;
+  var st=sc.scrollTop, sl=sc.scrollLeft;
+  var out={top:st,left:sl,atTop:st<=2,key:null,off:0,sh:sc.scrollHeight};
+  if(st<=2)return out;
+  var sr=sc.getBoundingClientRect(), vtop=sr.top+stickyOffset(sc);
+  var nodes=sc.querySelectorAll('[data-anchor]'), i, r, best=null;
+  for(i=0;i<nodes.length;i++){
+    r=nodes[i].getBoundingClientRect();
+    if(r.height<=0)continue;
+    if(r.bottom>vtop+2){
+      best=nodes[i];
+      if(r.top>=vtop-4)break;
+    }
+  }
+  if(best){
+    out.key=best.getAttribute('data-anchor');
+    out.off=best.getBoundingClientRect().top-vtop;
+  }
+  return out;
+}
+function restoreScroll(sc,saved){
+  if(!sc||!saved)return;
+  sc._anchoring=true;
+  if(saved.atTop){
+    sc.scrollTop=0; sc.scrollLeft=saved.left||0;
+  } else {
+    sc.scrollTop=saved.top; sc.scrollLeft=saved.left||0;
+    if(saved.key){
+      var el=findAnchor(sc,saved.key);
+      if(el){
+        var sr=sc.getBoundingClientRect(), vtop=sr.top+stickyOffset(sc);
+        var curOff=el.getBoundingClientRect().top-vtop;
+        var diff=curOff-saved.off;
+        if(Math.abs(diff)>0.5){
+          sc.scrollTop=Math.max(0,sc.scrollTop+diff);
+        }
+      }
+    }
+  }
+  sc._anchor=captureScroll(sc);
+  requestAnimationFrame(function(){ sc._anchoring=false });
+}
+function detachAnchorGuard(sc){
+  if(!sc)return;
+  if(sc._ro){ try{ sc._ro.disconnect() }catch(e){} sc._ro=null; }
+}
+function attachAnchorGuard(sc){
+  if(!sc)return;
+  if(!sc._scrollBound){
+    sc._scrollBound=true;
+    sc.addEventListener('scroll',function(){
+      if(sc._anchoring)return;
+      sc._anchor=captureScroll(sc);
+    },{passive:true});
+  }
+  sc._anchor=captureScroll(sc);
+  if(typeof ResizeObserver!=='undefined'){
+    if(sc._ro){ try{ sc._ro.disconnect() }catch(e){} }
+    var ro=new ResizeObserver(function(){
+      if(sc._anchoring||!sc._anchor||sc._anchor.atTop)return;
+      var sh=sc.scrollHeight;
+      if(sh===sc._anchor.sh)return;
+      restoreScroll(sc,sc._anchor);
+    });
+    if(sc.firstElementChild)ro.observe(sc.firstElementChild);
+    ro.observe(sc);
+    sc._ro=ro;
+  }
+}
+function scrollToAnchor(sc,key){
+  if(!sc||!key)return;
+  var el=findAnchor(sc,key); if(!el)return;
+  sc._anchoring=true;
+  var sr=sc.getBoundingClientRect(), vtop=sr.top+stickyOffset(sc);
+  var targetTop=Math.max(0,sc.scrollTop+(el.getBoundingClientRect().top-vtop)-10);
+  if(sc.scrollTo)try{ sc.scrollTo({top:targetTop,behavior:'smooth'}) }catch(e){ sc.scrollTop=targetTop }
+  else sc.scrollTop=targetTop;
+  clearTimeout(sc._jumpTm);
+  sc._jumpTm=setTimeout(function(){ sc._anchoring=false; sc._anchor=captureScroll(sc) },380);
+}
 
-/* ───────── 설정 ───────── */
+/* ───────── 설정 (비워 두어도 됩니다) ─────────
+   비워 두면 가입이 필요 없는 **공개 실시간 서버**로 다른 기기와 연결됩니다.
+   웹에 올리기만 하면 휴대폰도 바로 들어옵니다. 설정할 것이 없습니다.
+
+   공개 서버는 누구나 쓰는 무료 서버라 가끔 느리거나 끊길 수 있고, 수업 코드를 아는
+   사람은 내용을 볼 수 있습니다. 더 안정적으로 쓰고 싶으면 아래 두 줄을 채우세요
+   (Supabase · 무료 · 가입 필요). 채우는 방법은 같은 폴더의 SETUP.md 에 있습니다. */
 var CONFIG={
-  SUPABASE_URL:'',
-  SUPABASE_ANON_KEY:''
+  SUPABASE_URL:'',       /* (선택) 예: https://abcdefgh.supabase.co */
+  SUPABASE_ANON_KEY:''   /* (선택) Project Settings → API 의 anon public key */
 };
 
+/* 가입 없이 쓰는 공개 실시간 서버. 앞에서부터 차례로 시도합니다. */
 var MQ_URLS=['wss://broker.emqx.io:8084/mqtt',
              'wss://broker.hivemq.com:8884/mqtt',
              'wss://test.mosquitto.org:8081/'];
@@ -336,36 +488,49 @@ var MQ_IX=0;
 function mqTopic(r){ return 'bis8/'+String(r).toLowerCase().replace(/[^a-z0-9]/g,'') }
 function mqUsable(){ return typeof mqtt!=='undefined'&&mqtt&&typeof mqtt.connect==='function' }
 
+/* ───────── 전송 계층 ─────────
+   경로는 둘입니다. 호스트는 둘 다로 내보내고, 클라이언트는 호스트가 있는 쪽에 붙습니다.
+   · bc — 같은 브라우저의 다른 창 (BroadcastChannel). 설정도 인터넷도 필요 없음.
+   · sb — 다른 기기 (Supabase Realtime · Broadcast + Presence). 위 CONFIG 를 채우면 켜집니다.
+
+   수업의 원본(S)을 들고 있는 "호스트"는 **교수로 수업을 연 창 하나뿐**입니다.
+   학생 창은 연결이 아무리 늦어도 호스트가 되지 않습니다(각자 따로 수업이 열리는 문제 방지). */
+
 function roomKey(r){ return 'bis8-'+String(r).toLowerCase().replace(/[^a-z0-9]/g,'') }
 function sbUsable(){ return !!(CONFIG.SUPABASE_URL&&CONFIG.SUPABASE_ANON_KEY&&window.supabase&&window.supabase.createClient) }
+/* 브로드캐스트 콜백이 {payload:{...}} 로 올 수도, 평평하게 올 수도 있어 둘 다 받습니다 */
 function unwrap(p){ return (p&&typeof p==='object'&&p.payload!==undefined)?p.payload:p }
 
 function ssGet(k){ try{ return JSON.parse(sessionStorage.getItem(k)) }catch(e){ return null } }
 function ssSet(k,v){ try{ sessionStorage.setItem(k,JSON.stringify(v)) }catch(e){} }
+/* 답변 토큰 — 창마다 따로. 내 답변을 찾는 데만 쓰고 누구인지는 드러나지 않습니다 */
 var MYTOK=ssGet('bis-tok')||(function(){ var t=uid('k'); ssSet('bis-tok',t); return t })();
 
 var TABID=uid('tab'), VIA='', HOSTSINCE=0, hostSeen=0, LOST=false;
-var clients={};
+var clients={};                       /* 호스트가 보는 접속자: id -> {seen,via} */
 
 var Transport={
   bc:null, cl:null, ch:null, mq:null, room:'',
-  kind:'',
-  sb:'off',
+  kind:'',                            /* '' | 'sb'(Supabase) | 'mq'(공개 서버) */
+  sb:'off',                           /* 다른 기기 경로의 상태 : off | connecting | on | error */
   sbErr:'',
-  bcHostAt:0,
-  sbHost:null,
+  bcHostAt:0,                         /* 같은 브라우저 호스트를 마지막으로 본 시각 */
+  sbHost:null,                        /* 채널에 있는 호스트 {tab,since} */
   mqHost:null, mqSeen:0, mqTries:0, mqEver:false,
 
   start:function(room){
     this.room=room; this.bcOpen();
-    if(sbUsable())this.sbOpen(); else this.mqOpen();
+    if(sbUsable())this.sbOpen(); else this.mqOpen();      /* 키를 넣었으면 Supabase, 아니면 공개 서버 */
   },
   stop:function(){
     try{ if(this.cl&&this.ch)this.cl.removeChannel(this.ch) }catch(e){}
     try{ if(this.mq)this.mq.end(true) }catch(e){}
   },
 
+  /* ── 같은 브라우저 ── */
   bcOpen:function(){
+    /* 주소에 &nobc=1 을 붙이면 같은 브라우저 연결을 끕니다.
+       노트북 한 대에서 창 두 개로 '다른 기기처럼' 테스트할 때 씁니다. */
     if(/[?&]nobc=1/.test(location.search))return;
     if(this.bc||!this.room||typeof BroadcastChannel==='undefined')return;
     try{ this.bc=new BroadcastChannel('bis8ch-'+roomKey(this.room)) }catch(e){ this.bc=null; return }
@@ -373,6 +538,8 @@ var Transport={
   },
   bcSay:function(m){ if(!this.bc)return; m.from=TABID; try{ this.bc.postMessage(m) }catch(e){} },
 
+  /* ── 다른 기기 ① 공개 서버 (가입 없음) ──
+     MQTT over WebSocket. 중계만 하므로 학교 Wi-Fi·LTE 어디서든 붙습니다. */
   mqOpen:function(){
     if(this.mq||!this.room)return;
     if(!mqUsable()){ this.kind='mq'; this.sb='error'; this.sbErr='실시간 라이브러리를 불러오지 못했습니다'; return }
@@ -395,7 +562,7 @@ var Transport={
       if(topic===T+'/h2c'){ if(d.to!==TABID&&d.to!=='*')return; onHostMsg(d.m); return }
     });
     cl.on('error',function(){
-      if(!me.mqEver&&me.mqTries<MQ_URLS.length-1){
+      if(!me.mqEver&&me.mqTries<MQ_URLS.length-1){       /* 다음 공개 서버로 옮겨 본다 */
         me.mqTries++; MQ_IX++;
         try{ cl.end(true) }catch(e){}
         me.mq=null; setTimeout(function(){ me.mqOpen() },800); return;
@@ -415,6 +582,7 @@ var Transport={
     this.pub('host',{from:TABID,tab:TABID,since:HOSTSINCE,role:'host'});
   },
 
+  /* ── 다른 기기 ② Supabase (키를 넣었을 때) ── */
   sbOpen:function(){
     if(this.ch||!this.room)return;
     if(!sbUsable()){ this.sb='off'; return }
@@ -459,6 +627,7 @@ var Transport={
     this.sbHost=best;
     hostFound(best);
   },
+  /* 지금 붙을 수 있는 호스트가 어느 쪽에 있나 */
   hostVia:function(){
     if(this.bcHostAt&&now()-this.bcHostAt<9000)return 'bc';
     if(this.sbHost&&this.sbHost.tab!==TABID)return 'sb';
@@ -525,6 +694,7 @@ function onHostMsg(m){
   if(m.t==='bye'){ hostGone(); return }
 }
 
+/* 교수 창이 새로고침해서 명단이 비었으면, 다시 들어간다(학생은 아무것도 누를 필요 없음) */
 var rejoinAt=0;
 function rejoinIfDropped(){
   if(HOST||!VIA||!ui.myRole)return;
@@ -534,7 +704,7 @@ function rejoinIfDropped(){
   act('join',{nick:ui.nick,look:ui.look,role:ui.myRole});
 }
 
-/* ── 호스트 선출 ── */
+/* ── 호스트 선출 : 교수로 연 창만 호스트가 된다 ── */
 function hostFound(info){
   if(HOST){
     if(info&&info.tab!==TABID&&(info.since<HOSTSINCE||(info.since===HOSTSINCE&&info.tab<TABID)))demote();
@@ -553,7 +723,7 @@ function attachHost(){
 }
 function hostHere(resume){
   if(HOST)return;
-  if(resume&&ME&&ME!=='host'&&S.players[ME]){
+  if(resume&&ME&&ME!=='host'&&S.players[ME]){        /* 같은 브라우저의 교수 창이 이어받는 경우 */
     var keep={'host':S.players[ME]},k;
     for(k in S.players) if(S.players[k].bot)keep[k]=S.players[k];
     S.players=keep;
@@ -574,11 +744,12 @@ function hostGone(){
   var wasBC=(VIA==='bc'), p=myP();
   VIA=''; LOST=true; hostSeen=0; netSync(); paint();
   if(Transport.hostVia()){ attachHost(); return }
+  /* 학생 기기는 절대 호스트가 되지 않습니다. 같은 브라우저 안의 교수 창만 이어받습니다. */
   if(wasBC&&p&&p.role==='professor')
     setTimeout(function(){ if(HOST||Transport.hostVia())return; hostHere(true) },400+Math.random()*600);
 }
 
-/* ── 상태 배포 ── */
+/* ── 상태 배포 (150ms 로 묶어서 한 번만) ── */
 function bcast(m){ Transport.toAll(m) }
 var stTm=null, stAt=0;
 function pushState(){
@@ -589,6 +760,8 @@ function pushState(){
 }
 function bump(){ S.v++; paint(); if(HOST)pushState() }
 
+/* 학생에게는 '누가 썼는지'를 빼고 보냅니다.
+   내 답변인지는 토큰(tok)으로만 알 수 있어, 개발자 도구를 열어도 작성자를 알 수 없습니다. */
 function briefQ(q){ return {id:q.id,prompt:q.prompt,startedAt:q.startedAt,firstAt:q.firstAt,
   na:(q.answers||[]).length, ns:(q.spoken||[]).length,
   nh:(q.hands||[]).length, nt:(q.thanked||[]).length, extra:q.extra||0} }
@@ -605,7 +778,7 @@ function publicState(){
   return o;
 }
 
-/* ── 새로고침 복구 ── */
+/* ── 새로고침 복구 : 호스트는 상태를 이 브라우저에 저장해 둡니다 ── */
 function stateKey(){ return 'bis-state-'+ROOM }
 function saveState(){
   if(!HOST||!ROOM)return;
@@ -645,7 +818,7 @@ setInterval(function(){
   if(Transport.hostVia())attachHost();
 },2500);
 
-/* ── 위치 동기화 ── */
+/* ── 위치 동기화 : 250ms, 바뀐 사람만 ── */
 var lastPL={};
 setInterval(function(){
   if(!HOST||!clientCount())return;
@@ -660,7 +833,7 @@ setInterval(function(){
 /* ── 보내기 ── */
 function send(msg){ if(HOST){ apply(msg.op,msg.a,'host'); return } if(!Transport.toHost(msg))ui.pendingJoin=msg }
 function flushPending(){ var p=ui.pendingJoin; if(!p)return; ui.pendingJoin=null; send(p);
-  if(ui.modal==='enter')closeModal(); fit(); paint({force:true}) }
+  if(ui.modal==='enter')closeModal(); fit(); paint() }
 
 /* ───────── 동작 (교수 화면에서만 실행) ───────── */
 function apply(op,a,from){
@@ -673,7 +846,7 @@ function apply(op,a,from){
       S.players[from]={nick:a.nick,look:a.look,role:a.role,room:null,seat:n,x:43,y:58,dir:0,at:now()};
       break;
     case 'leave': delete S.players[from]; break;
-    case 'role': return;
+    case 'role': return;        /* 역할은 입장할 때 한 번만 정해집니다 */
     case 'room': if(S.players[from]){S.players[from].room=a;S.players[from].x=a?192:43;S.players[from].y=a?236:58} break;
     case 'emote': if(S.players[from]){S.players[from].emote=a;S.players[from].emoteAt=now()} break;
     case 'hand': if(!q)return; i=q.hands.indexOf(from); if(i<0)q.hands.push(from); else q.hands.splice(i,1); break;
@@ -716,11 +889,13 @@ function apply(op,a,from){
     case 'botsoff': for(i=0;i<12;i++)delete S.players['bot'+i]; break;
     default: return;
   }
-  bump({force:true});
+  bump();
 }
 function act(op,a){ send({t:'op',op:op,a:a}) }
 
-/* ───────── 교실 에너지 ───────── */
+/* ───────── 교실 에너지 ─────────
+   반 전체가 같이 채우는 게이지 하나뿐입니다. 개인 점수도, 순위도, 정답도 없습니다.
+   새 상태를 만들지 않고 이미 있는 S 에서 계산만 합니다.                      */
 var NRG=[10,25,50,80];
 function energyOf(q){
   if(!q)return 0;
@@ -900,6 +1075,7 @@ function fit(){
   var L=ui.scene==='hall'?HALL:ROOM2, box=$('#mapwrap');
   var bw=(box.clientWidth||600)-2, bh=(box.clientHeight||400)-4;
   DPR=Math.min(2,window.devicePixelRatio||1);
+  /* 1/8 칸 단위로 남는 공간을 끝까지 씁니다. 정수 단계만 쓰면 화면이 남아도 작게 보입니다. */
   VS=clamp(Math.floor(Math.min(bw/L.w,bh/L.h)*8)/8,1,10); PX=VS*DPR;
   cv.width=L.w*PX; cv.height=L.h*PX; cv.style.width=(L.w*VS)+'px'; cv.style.height=(L.h*VS)+'px';
   cx.imageSmoothingEnabled=false;
@@ -989,18 +1165,8 @@ function snap(el){var o={__f:null};
 function restore(el,o){
   Array.prototype.forEach.call(el.querySelectorAll('input[id],textarea[id],select[id]'),function(n){var d=o[n.id];if(d&&n.value!==d.v)n.value=d.v});
   if(o.__f){var f=el.querySelector('[id="'+o.__f+'"]'),d2=o[o.__f];
-    if(f&&document.activeElement!==f)try{f.focus({preventScroll:true});if(d2&&d2.s!=null&&f.setSelectionRange)f.setSelectionRange(d2.s,d2.e)}catch(e){try{f.focus()}catch(e2){}}}}
-function paint(opts){
-  var force=!!(opts&&opts.force);
-  if(!force&&isUserScrolling()){ pendingPaint=true; return }
-  pendingPaint=false;
-  captureScroll();
-  nrgWatch(); renderBar(); renderHud(); renderDock();
-  if(ui.mode==='board')renderBoardPane();
-  if(ui.modal)renderModal();
-  if(!$('#stage').hidden)renderStage();
-  restoreScroll();
-}
+    if(f)try{f.focus({preventScroll:true});if(d2&&d2.s!=null&&f.setSelectionRange)f.setSelectionRange(d2.s,d2.e)}catch(e){try{f.focus()}catch(e2){}}}}
+function paint(){ nrgWatch(); renderBar(); renderHud(); renderDock(); if(ui.mode==='board')renderBoardPane(); if(ui.modal)renderModal(); if(!$('#stage').hidden)renderStage() }
 function netText(){
   if(NET==='hosting')return ['chip live','● 수업 열림 · '+esc(ROOM)+' · 접속 '+clientCount()+'명'];
   if(NET==='hostwait')return ['chip live','● 수업 열림 · '+esc(ROOM)+' · 연결 중…'];
@@ -1064,7 +1230,7 @@ function boardHTML(){
   var p=myP(),prof=p&&p.role==='professor',q=S.q;
   if(!q)return boardEmpty(prof);
   var gs=groups(),a=myAns(),mg=myGroup(),left=timeLeft();
-  var h='<div class="board"><div class="sub"><span class="dotg"></span>'+(q.open?'접수 중':'마감된 질문')+' · '+esc(q.subject||S.subject)+'</div>'+
+  var h='<div class="board" data-anchor="sec-board"><div class="sub"><span class="dotg"></span>'+(q.open?'접수 중':'마감된 질문')+' · '+esc(q.subject||S.subject)+'</div>'+
    '<h2>'+esc(q.prompt)+'</h2><div class="meta"><span class="clock '+(left<=0?'done':'')+'" data-timer>—</span>'+
    '<span style="color:#bcd8c9;font-size:14.5px">답변 '+q.answers.length+'명 · 🙋 '+q.hands.length+'명</span></div>';
   if(prof)h+='<div class="acts">'+(q.running?'<button class="sm" data-act="tpause">일시 정지</button>':'<button class="pri sm" data-act="tstart">타이머 시작</button>')+
@@ -1072,26 +1238,26 @@ function boardHTML(){
    '<button class="sm" data-act="stage">발표 화면</button><button class="sm" data-act="hist">질문 기록</button><button class="sm" data-act="newq">새 질문</button></div>';
   h+='</div><div class="grid" style="margin-top:16px"><div style="display:flex;flex-direction:column;gap:16px;min-width:0">';
   if(prof){
-    h+='<div class="panel"><h3>익명 답변 <span class="n">'+q.answers.length+'건 · 교수자에게만 보여요</span></h3>'+
+    h+='<div class="panel" data-anchor="sec-answers"><h3>익명 답변 <span class="n">'+q.answers.length+'건 · 교수자에게만 보여요</span></h3>'+
       (q.answers.length?('<div class="ans">'+q.answers.slice().reverse().map(function(x){
-        return '<div class="ansrow"><span class="cf c'+x.c+'">'+['','반신반의','꽤','확실'][x.c]+'</span><div>'+esc(x.text)+'</div></div>'}).join('')+'</div>')
+        return '<div class="ansrow" data-anchor="ans-'+esc(x.id)+'"><span class="cf c'+x.c+'">'+['','반신반의','꽤','확실'][x.c]+'</span><div>'+esc(x.text)+'</div></div>'}).join('')+'</div>')
         :'<div class="empty">첫 번째 답변을 기다리고 있어요<br><span style="font-size:13.5px">학생이 보낸 한 줄이 여기에 차례로 모입니다.</span></div>')+'</div>';
-    if(gs.length){ h+='<div class="panel"><h3>비슷한 생각끼리 <span class="n">'+gs.length+'그룹</span></h3><div class="gl">';
+    if(gs.length){ h+='<div class="panel" data-anchor="sec-groups"><h3>비슷한 생각끼리 <span class="n">'+gs.length+'그룹</span></h3><div class="gl">';
       gs.forEach(function(g){ var inv=q.invited===g.key;
-        h+='<div class="gc'+(inv?' inv':'')+'"><div class="gh"><b>'+esc(g.label)+'</b><span class="n">'+g.items.length+'명</span><span style="flex:1"></span>'+
+        h+='<div class="gc'+(inv?' inv':'')+'" data-anchor="grp-'+esc(g.key)+'"><div class="gh"><b>'+esc(g.label)+'</b><span class="n">'+g.items.length+'명</span><span style="flex:1"></span>'+
           (inv?'<button class="sm" data-act="uninvite">초대 취소</button>':'<button class="pri sm" data-act="invite" data-v="'+esc(g.key)+'">이 생각 대표로 초대</button>')+'</div>'+
           (g.rep?'<div class="rep">'+esc(g.rep.text)+'</div>':'')+'</div>'});
       h+='</div></div>' }
-    if(q.hands.length){ h+='<div class="panel"><h3>🙋 말하겠다는 학생 <span class="n">'+q.hands.length+'명</span></h3><div class="hands">'+
+    if(q.hands.length){ h+='<div class="panel" data-anchor="sec-hands"><h3>🙋 말하겠다는 학생 <span class="n">'+q.hands.length+'명</span></h3><div class="hands">'+
       q.hands.map(function(pid){ var pl=S.players[pid]||{nick:'학생'},sp=q.spoken.indexOf(pid)>=0;
-        return '<div class="hand"><span class="em">🙋</span>'+esc(pl.nick||'학생')+(sp?' · 대답함':'')+'<span style="flex:1"></span>'+
+        return '<div class="hand" data-anchor="hand-'+esc(pid)+'"><span class="em">🙋</span>'+esc(pl.nick||'학생')+(sp?' · 대답함':'')+'<span style="flex:1"></span>'+
           (sp?'<button class="sm '+(q.thanked.indexOf(pid)>=0?'on':'')+'" data-act="thank" data-v="'+pid+'">👍 좋은 생각</button>'
             :'<button class="pri sm" data-act="heard" data-v="'+pid+'">대답 들음 +1</button>')+'</div>'}).join('')+'</div>'+
       '<button class="sm" data-act="spoke">다른 학생이 말로 대답함 +1</button></div>' }
     h+=surveyPanel(true);
   } else {
     if(!a){
-      h+='<div class="panel"><h3>익명으로 한 줄 답하기</h3>';
+      h+='<div class="panel" data-anchor="sec-submit"><h3>익명으로 한 줄 답하기</h3>';
       if(!q.open)h+='<div class="note">답변 접수가 마감되었어요. 다음 수업 질문에서 만나요.</div>';
       else h+='<label class="fl" for="dtext">내 생각 (이름·학번 없이 제출돼요)</label><textarea id="dtext" rows="3" maxlength="100" placeholder="제 생각에는…"></textarea>'+
         '<label class="fl">내 답에 얼마나 확신이 있나요?</label>'+confBtns()+
@@ -1101,7 +1267,7 @@ function boardHTML(){
     } else {
       var same=mg?Math.max(0,mg.items.length-1):0;
       var low=q.answers.filter(function(x){return x.c===1}).length, hi=q.answers.filter(function(x){return x.c===3}).length;
-      h+='<div class="panel"><h3>나와 비슷한 생각</h3><div class="big">나와 비슷하게 답한 사람<b>'+same+'명</b></div>'+
+      h+='<div class="panel" data-anchor="sec-similar"><h3>나와 비슷한 생각</h3><div class="big">나와 비슷하게 답한 사람<b>'+same+'명</b></div>'+
         '<div class="note">내가 쓴 한 줄: <b>'+esc(a.text)+'</b></div>'+
         '<div class="dist"><div class="r"><span>반신반의라고 고른 사람</span><b>'+pct(low,q.answers.length)+'%</b><div class="pbar"><i style="width:'+pct(low,q.answers.length)+'%"></i></div></div>'+
         '<div class="r"><span>확실하다고 고른 사람</span><b>'+pct(hi,q.answers.length)+'%</b><div class="pbar"><i style="width:'+pct(hi,q.answers.length)+'%"></i></div></div></div>';
@@ -1117,8 +1283,8 @@ function boardHTML(){
   return h+'</div>'+sidePanel(prof)+'</div>';
 }
 function boardEmpty(prof){
-  var h='<div class="board"><div class="sub">수업 보드</div><h2>오늘의 질문을 띄우고, 학생들의 첫 생각을 모아 보세요.</h2></div>';
-  h+='<div class="grid" style="margin-top:16px"><div class="panel">';
+  var h='<div class="board" data-anchor="sec-board"><div class="sub">수업 보드</div><h2>오늘의 질문을 띄우고, 학생들의 첫 생각을 모아 보세요.</h2></div>';
+  h+='<div class="grid" style="margin-top:16px"><div class="panel" data-anchor="sec-newq">';
   if(prof) h+='<h3>새 질문</h3><label class="fl" for="qsub">과목 · 분반</label><input id="qsub" value="'+esc(S.subject)+'">'+
     '<label class="fl" for="qprompt">질문 (비워도 됨)</label><textarea id="qprompt" rows="2" maxlength="120" placeholder="예: 이 사례에서 가장 큰 문제는 뭐라고 생각해요?"></textarea>'+
     '<div class="rowf">'+SEEDQ.map(function(s,i){return '<button class="sm" data-act="qpick" data-v="'+i+'">예시 '+(i+1)+'</button>'}).join('')+'</div>'+
@@ -1126,24 +1292,27 @@ function boardEmpty(prof){
     '<button class="pri lg" data-act="askq">질문 열기</button>';
   else h+='<h3>진행 중인 질문이 없어요</h3><p>교수님이 칠판에서 질문을 열면 여기에 바로 나타납니다.</p>';
   h+='</div>'+sidePanel(prof)+'</div>';
-  if(prof&&S.hist.length)h+='<div class="panel" style="margin-top:16px"><h3>질문 기록 <span class="n">'+S.hist.length+'건</span></h3>'+histTable()+'</div>';
+  if(prof&&S.hist.length)h+='<div class="panel" data-anchor="sec-hist" style="margin-top:16px"><h3>질문 기록 <span class="n">'+S.hist.length+'건</span></h3>'+histTable()+'</div>';
   return h;
 }
 function sidePanel(prof){
   var n=0,k; for(k in S.players) if(S.players[k].room==='r1')n++;
+  var qv=qrTarget();
   var h='<div style="display:flex;flex-direction:column;gap:16px;min-width:0">';
-  h+='<div class="panel"><h3>이 수업</h3><div class="kv"><div><b>Lv'+energy().lv+'</b><span>교실 에너지</span></div><div><b>'+n+'</b><span>강의실에 있는 사람</span></div>'+
+  h+='<div class="panel" data-anchor="sec-side-info"><h3>이 수업</h3><div class="kv"><div><b>Lv'+energy().lv+'</b><span>교실 에너지</span></div><div><b>'+n+'</b><span>강의실에 있는 사람</span></div>'+
     (S.q?'<div><b>'+S.q.answers.length+'</b><span>익명 답변</span></div><div><b>'+S.q.hands.length+'</b><span>🙋 손들기</span></div>':'')+'</div></div>';
-  if(prof) h+='<div class="panel"><h3>학생이 들어오는 법 <span class="n">3단계</span></h3>'+
-    '<div class="addr"><div class="lb">수업 주소</div><div class="ad">'+esc(shortAddr())+'</div><div class="lb" style="margin-top:12px">수업 코드</div><div class="cd">'+esc(ROOM)+'</div></div>'+
+  if(prof) h+='<div class="panel" data-anchor="sec-side-join"><h3>학생이 들어오는 법 <span class="n">QR · 링크 · 코드</span></h3>'+
+    '<div class="addr" data-anchor="sec-side-qr"><div class="lb">수업 주소</div><div class="ad">'+esc(shortAddr())+'</div><div class="lb" style="margin-top:12px">수업 코드</div><div class="cd">'+esc(ROOM)+'</div>'+
+    '<div class="qrbox"><div class="qrframe"><canvas class="qrcanvas" width="168" height="168" data-qrsz="168" data-qr="'+esc(qv)+'" aria-label="수업 입장 QR코드"></canvas></div>'+
+    '<div class="qrcap" data-qrcap>'+esc(qv)+'</div></div></div>'+
     '<ol class="steps">'+
-     '<li><b>링크를 한 번 올려 주세요.</b> 사이버캠퍼스 공지나 단톡방에. 누르면 바로 교실입니다.</li>'+
+     '<li><b>QR 스캔 또는 링크 클릭.</b> 휴대폰 카메라로 QR을 비추거나, 사이버캠퍼스·단톡방 링크를 누르면 바로 교실입니다.</li>'+
      '<li>링크가 없는 학생은 <b>주소를 치고 수업 코드</b>를 넣습니다.</li>'+
      '<li>닉네임·아바타는 자동입니다. <b>입장하기</b> 한 번이면 끝.</li>'+
     '</ol>'+
-    '<div class="rowf"><button class="sm" data-act="copylink">수업 링크 복사</button><button class="sm" data-act="stage">빔프로젝터로 크게 띄우기</button></div>'+
+    '<div class="rowf"><button class="sm" data-act="copylink">수업 링크 복사</button><button class="sm" data-act="qrmodal">QR 크게 · 편집</button><button class="sm" data-act="qrdown">QR 이미지 저장</button><button class="sm" data-act="stage">빔프로젝터로 크게 띄우기</button></div>'+
     remoteNote()+'</div>'+
-    '<div class="panel"><h3>시연 도구</h3><div class="rowf"><button class="sm '+(ui.bots?'on':'')+'" data-act="bots">가짜 학생 12명 '+(ui.bots?'켜짐':'꺼짐')+'</button></div>'+
+    '<div class="panel" data-anchor="sec-side-demo"><h3>시연 도구</h3><div class="rowf"><button class="sm '+(ui.bots?'on':'')+'" data-act="bots">가짜 학생 12명 '+(ui.bots?'켜짐':'꺼짐')+'</button></div>'+
     '<p style="font-size:13.5px;color:var(--faint)">실제 사람과 함께 쓸 때는 꺼 두세요.</p></div>';
   return h+'</div>';
 }
@@ -1165,12 +1334,12 @@ function surveyPanel(prof){
   var sv=q.survey||[], isA=(Object.prototype.toString.call(sv)==='[object Array]');
   var svn=isA?sv.length:(sv.n||0);
   if(prof){ var both=isA?sv.filter(function(s){return !s.raise&&s.submitted}).length:(sv.both||0);
-    return '<div class="panel"><h3>참여 돌아보기 <span class="n">익명 설문 '+svn+'건</span></h3>'+
+    return '<div class="panel" data-anchor="sec-survey"><h3>참여 돌아보기 <span class="n">익명 설문 '+svn+'건</span></h3>'+
       (svn?'<div class="big">손을 들지 않았을 것 같지만<br>익명 답변은 제출한 학생<b>'+both+'명</b></div><p style="font-size:14px">학생 자기보고 기준입니다.</p>'
         :'<div class="empty">아직 설문 응답이 없어요</div>')+'</div>' }
   var mine=ssGet('bis-sv-'+q.id);
-  if(mine)return '<div class="panel"><h3>참여 돌아보기</h3><div class="note">돌아보기 설문에 참여했어요. 고마워요!</div></div>';
-  return '<div class="panel"><h3>활동 후 익명 설문 참여하기</h3>'+
+  if(mine)return '<div class="panel" data-anchor="sec-survey"><h3>참여 돌아보기</h3><div class="note">돌아보기 설문에 참여했어요. 고마워요!</div></div>';
+  return '<div class="panel" data-anchor="sec-survey"><h3>활동 후 익명 설문 참여하기</h3>'+
     '<label class="fl">오늘 이 질문에 손을 들어 답했을 것 같나요?</label>'+
     '<div class="row2"><button class="'+(ui.sv1===1?'on':'')+'" data-act="sv1" data-v="1">예</button><button class="'+(ui.sv1===0?'on':'')+'" data-act="sv1" data-v="0">아니요</button></div>'+
     '<label class="fl">실제로 익명 답변을 제출했나요?</label>'+
@@ -1187,31 +1356,64 @@ function histTable(){
    '</tbody></table><div class="note" style="margin-top:12px">설문에서 답을 알 때 <b>자발적으로 발언하는 비율은 11%</b>였습니다.</div>';
 }
 function renderBoardPane(){
-  var el=$('#boardwrap'), prevTop=el.scrollTop, keep=snap(el);
+  var el=$('#boardwrap'), sc=captureScroll(el), keep=snap(el);
   el.innerHTML='<div style="display:flex;flex-direction:column;gap:16px;padding-bottom:16px">'+boardHTML()+'</div>';
-  el.scrollTop=prevTop;
-  savedScroll.boardwrap=prevTop;
+  renderAllQRs(el);
   restore(el,keep);
+  restoreScroll(el,sc);
+  attachAnchorGuard(el);
 }
-function openModal(k){savedScroll.sheet=0;ui.modal=k;renderModal()}
-function closeModal(){ui.modal=null;savedScroll.sheet=0;$('#mask').hidden=true;$('#mask').innerHTML=''}
+function openModal(k){ui.modal=k;renderModal()}
+function closeModal(){
+  var m=$('#mask'), sh=m.querySelector('.sheet');
+  if(sh)detachAnchorGuard(sh);
+  ui.modal=null; ui.lastModal=null; ui.focus=null;
+  m.hidden=true; m.innerHTML='';
+}
 function topBar(t,sub,wide){return '<div class="sheet'+(wide?' wide':'')+'"><div class="top"><h3>'+t+(sub?' <span class="sub">'+sub+'</span>':'')+'</h3><button class="sm" data-act="close">닫기</button></div><div class="in">'}
 function renderModal(){
-  var m=$('#mask'), prevSheet=$('#mask .sheet'), prevTop=prevSheet?prevSheet.scrollTop:savedScroll.sheet, keep=snap(m), h='';
+  var m=$('#mask'), same=(ui.modal===ui.lastModal);
+  var oldSheet=same?m.querySelector('.sheet'):null;
+  var sc=oldSheet?captureScroll(oldSheet):null;
+  var keep=snap(m), h='';
   if(ui.modal==='enter')h=mEnter();
   else if(ui.modal==='resume')h=mResume();
   else if(ui.modal==='help')h=mHelp();
+  else if(ui.modal==='qr')h=mQr();
   else if(!joined()){closeModal();return}
   else if(ui.modal==='board')h=topBar('칠판 · 한줄교실','',true)+boardHTML()+'</div></div>';
   else if(ui.modal==='post')h=mPost();
   else if(ui.modal==='qbox')h=mQbox();
   else if(ui.modal==='hist')h=topBar('질문 기록','세션 요약',true)+histTable()+'</div></div>';
   else {closeModal();return}
+  if(oldSheet)detachAnchorGuard(oldSheet);
   m.hidden=false; m.innerHTML=h;
-  var nextSheet=$('#mask .sheet');
-  if(nextSheet){ nextSheet.scrollTop=prevTop; savedScroll.sheet=prevTop; }
+  renderAllQRs(m);
+  if(ui.modal==='enter')drawPv();
   restore(m,keep);
-  var f=m.querySelector('[data-focus]'); if(f&&ui.focus!==ui.modal){ui.focus=ui.modal;try{f.focus({preventScroll:true})}catch(e){try{f.focus()}catch(e2){}}}
+  var newSheet=m.querySelector('.sheet');
+  if(same&&sc&&newSheet)restoreScroll(newSheet,sc);
+  ui.lastModal=ui.modal;
+  if(newSheet)attachAnchorGuard(newSheet);
+  var f=m.querySelector('[data-focus]'); if(!same&&f&&ui.focus!==ui.modal){ui.focus=ui.modal;try{f.focus({preventScroll:true})}catch(e){try{f.focus()}catch(e2){}}}
+}
+function mQr(){
+  var qv=qrTarget(), def=qrDefault();
+  return topBar('입장 QR코드',ROOM?('수업 '+esc(ROOM)):'')+
+   '<div class="addr" data-anchor="sec-qr-main">'+
+     '<div class="lb">휴대폰 카메라로 스캔하면 바로 입장합니다</div>'+
+     '<div class="qrbox"><div class="qrframe"><canvas class="qrcanvas lg" width="240" height="240" data-qrsz="240" data-qr="'+esc(qv)+'" aria-label="수업 입장 QR코드 크게 보기"></canvas></div>'+
+     '<div class="qrcap" data-qrcap>'+esc(qv)+'</div></div>'+
+     (ROOM?'<div class="cd" style="margin-top:8px">코드 '+esc(ROOM)+'</div>':'')+
+   '</div>'+
+   '<div data-anchor="sec-qr-edit"><label class="fl" for="qrval">QR 생성 대상 주소 / 값 (수정하면 즉시 갱신됩니다)</label>'+
+     '<input id="qrval" value="'+esc(ui.qrCustom?ui.qrCustom:def)+'" placeholder="'+esc(def)+'"></div>'+
+   '<div class="rowf">'+
+     '<button class="pri" data-act="qrdown">QR 이미지 저장 (PNG)</button>'+
+     '<button data-act="copyqr">QR 값 복사</button>'+
+     '<button class="sm" data-act="qrreset">기본 수업 링크로 복원</button>'+
+   '</div>'+
+   '<div class="note">QR을 저장해 PPT·강의자료에 붙여 두거나, 빔프로젝터 「발표 화면」으로 띄워 학생이 바로 스캔하게 할 수 있습니다.</div></div></div>';
 }
 function mEnter(){
   var saved=lsGet('bis-me')||{};
@@ -1222,7 +1424,7 @@ function mEnter(){
     return h+'<p>교수님이 화면에 띄운 <b>수업 코드</b>를 넣으면 바로 들어갑니다.</p>'+
       '<label class="fl" for="rcode">수업 코드</label><input id="rcode" data-focus placeholder="예: KEYSTONE13" value="'+esc(DEFROOM)+'">'+
       '<button class="pri lg" data-act="setroom">들어가기</button>'+
-      '<p style="font-size:13.5px;color:var(--faint)">링크를 눌러 들어왔다면 이 화면은 건너뜁니다.</p></div></div>';
+      '<p style="font-size:13.5px;color:var(--faint)">링크나 QR을 통해 들어왔다면 이 화면은 건너뜁니다.</p></div></div>';
   }
   var wait=!HOST&&!VIA;
   h+='<div class="note" style="text-align:center;font-weight:700;font-size:19px">수업 '+esc(ROOM)+'</div>';
@@ -1249,19 +1451,20 @@ function mResume(){
 }
 function mHelp(){
   return topBar('도움말','말하기 전에 · 실시간판')+
-   '<p><b>목표:</b> 교수님 질문에 학생이 실제로 <b>말로</b> 대답하게 만드는 것. 아바타와 교실은 얼굴·실명 대신 세우는 완충재입니다.</p>'+
-   '<div class="note"><b>학생이 들어오는 법 — 세 단계면 끝납니다</b><br>'+
-     '① 교수님이 올려 둔 <b>링크를 누릅니다</b>(또는 주소를 치고 <b>수업 코드</b>를 넣습니다)<br>'+
+   '<p data-anchor="help-goal"><b>목표:</b> 교수님 질문에 학생이 실제로 <b>말로</b> 대답하게 만드는 것. 아바타와 교실은 얼굴·실명 대신 세우는 완충재입니다.</p>'+
+   '<div class="note" data-anchor="help-join"><b>학생이 들어오는 법 — 세 단계면 끝납니다</b><br>'+
+     '① 교수님이 띄운 <b>QR을 스캔</b>하거나 올려 둔 <b>링크를 누릅니다</b>(또는 주소를 치고 <b>수업 코드</b>를 넣습니다)<br>'+
      '② 닉네임과 아바타가 <b>자동으로</b> 배정됩니다 — 맘에 안 들면 「다시」를 누르면 됩니다<br>'+
      '③ 큰 버튼 <b>입장하기</b>를 한 번 누릅니다. 끝입니다.<br>'+
      '<b>이름·학번은 묻지 않습니다.</b> 가입도, 앱 설치도 없습니다.</div>'+
-   '<div class="note"><b>아직 수업이 안 열렸다면</b><br>「입장 예약하기」를 눌러 두고 화면만 켜 두세요. 교수님이 여는 순간 <b>새로고침 없이</b> 자동으로 들어갑니다.</div>'+
-   '<div class="note"><b>수업 순서 (교수)</b><br>① 교수로 수업 열기 — 이 창이 수업의 원본을 들고 있습니다<br>② 칠판 → 질문 열기 → 타이머 시작<br>③ 학생: 한 줄 쓰기 + 확신도 → 「나와 비슷한 생각 N명」 확인<br>④ 교수: 그룹 하나 초대 → 학생 🙋 손들기 → 이름 불러 말로 대답 → 대답 들음 +1<br>⑤ 접수 마감 → 참여 돌아보기 → 질문 기록에서 대답률</div>'+
-   '<div class="note"><b>역할은 입장할 때 한 번만 고릅니다.</b><br>학생·교수를 바꾸려면 아래에서 <b>다른 수업 코드</b>로 새 방에 들어가세요. 지금 수업에서는 바뀌지 않습니다.</div>'+
+   '<div class="note" data-anchor="help-wait"><b>아직 수업이 안 열렸다면</b><br>「입장 예약하기」를 눌러 두고 화면만 켜 두세요. 교수님이 여는 순간 <b>새로고침 없이</b> 자동으로 들어갑니다.</div>'+
+   '<div class="note" data-anchor="help-flow"><b>수업 순서 (교수)</b><br>① 교수로 수업 열기 — 이 창이 수업의 원본을 들고 있습니다<br>② 칠판 → 질문 열기 → 타이머 시작<br>③ 학생: 한 줄 쓰기 + 확신도 → 「나와 비슷한 생각 N명」 확인<br>④ 교수: 그룹 하나 초대 → 학생 🙋 손들기 → 이름 불러 말로 대답 → 대답 들음 +1<br>⑤ 접수 마감 → 참여 돌아보기 → 질문 기록에서 대답률</div>'+
+   '<div class="note" data-anchor="help-role"><b>역할은 입장할 때 한 번만 고릅니다.</b><br>학생·교수를 바꾸려면 아래에서 <b>다른 수업 코드</b>로 새 방에 들어가세요. 지금 수업에서는 바뀌지 않습니다.</div>'+
    '<div class="rowf"><button class="sm" data-act="coach">처음 쓰는 교수자 가이드 다시 보기</button>'+
+   '<button class="sm" data-act="qrmodal">입장 QR코드 보기</button>'+
    '<button class="sm" data-act="chgroom">다른 수업 코드로 나가기 · 역할 다시 고르기</button></div>'+
-   '<p><b>조작</b> — 방향키/WASD, Space, 1·2·3 리액션. 휴대폰은 탭. 상단 <b>보드만</b>을 누르면 교실 없이 보드만 씁니다.</p>'+
-   '<div class="note warn"><b>알아둘 것</b><br>'+
+   '<p data-anchor="help-ctrl"><b>조작</b> — 방향키/WASD, Space, 1·2·3 리액션. 휴대폰은 탭. 상단 <b>보드만</b>을 누르면 교실 없이 보드만 씁니다.</p>'+
+   '<div class="note warn" data-anchor="help-note"><b>알아둘 것</b><br>'+
      '· 수업을 여는 것은 <b>교수 화면 하나뿐</b>입니다. 학생 휴대폰은 절대 수업을 열지 않습니다.<br>'+
      '· 교수 창을 새로고침해도 「이어서 하기」로 6시간 안에는 복구됩니다.<br>'+
      '· 다른 기기에서 들어오려면 인터넷 주소에 올려 있어야 합니다(<code>SETUP.md</code>).<br>'+
@@ -1271,12 +1474,12 @@ function mPost(){
   var B=S.board,p=myP();
   var posts=B.posts.slice().sort(function(a,b){if(!!a.pin!==!!b.pin)return a.pin?-1:1;return ui.sortLike?(b.likes.length-a.likes.length):((b.at||0)-(a.at||0))});
   var h=topBar('게시판','익명 의견 '+B.posts.length+'개',true);
-  h+='<p style="font-size:17px;font-weight:700;color:var(--ink)">'+(B.topic?esc(B.topic):'아직 주제가 올라오지 않았어요')+'</p>';
-  if(p.role==='professor')h+='<div><label class="fl" for="topic">게시판 주제</label><div class="rowf"><input id="topic" value="'+esc(B.topic||'')+'" style="flex:1;min-width:200px"><button class="sm" data-act="settopic">주제 올리기</button></div></div>';
-  h+='<div class="rowf"><button class="sm '+(ui.sortLike?'':'on')+'" data-act="sort" data-v="new">최신 순</button><button class="sm '+(ui.sortLike?'on':'')+'" data-act="sort" data-v="like">공감 많은 순</button></div>';
-  if(B.topic)h+='<div><label class="fl" for="ptext">익명으로 의견 붙이기</label><div class="rowf"><input id="ptext" data-focus maxlength="80" placeholder="예: 생각할 시간 30초만 주셔도 달라질 것 같아요" style="flex:1;min-width:220px"><button class="pri" data-act="addpost">붙이기</button></div></div>';
-  h+='<div class="posts">'+posts.map(function(o,i){var liked=o.likes.indexOf(ME)>=0;
-    return '<div class="post p'+(i%4+1)+'">'+(o.pin?'<div style="font-size:13px;font-weight:700">📌 교수님이 다룰 의견</div>':'')+esc(o.text)+
+  h+='<p data-anchor="post-topic" style="font-size:17px;font-weight:700;color:var(--ink)">'+(B.topic?esc(B.topic):'아직 주제가 올라오지 않았어요')+'</p>';
+  if(p.role==='professor')h+='<div data-anchor="post-edittopic"><label class="fl" for="topic">게시판 주제</label><div class="rowf"><input id="topic" value="'+esc(B.topic||'')+'" style="flex:1;min-width:200px"><button class="sm" data-act="settopic">주제 올리기</button></div></div>';
+  h+='<div class="rowf" data-anchor="post-sort"><button class="sm '+(ui.sortLike?'':'on')+'" data-act="sort" data-v="new">최신 순</button><button class="sm '+(ui.sortLike?'on':'')+'" data-act="sort" data-v="like">공감 많은 순</button></div>';
+  if(B.topic)h+='<div data-anchor="post-input"><label class="fl" for="ptext">익명으로 의견 붙이기</label><div class="rowf"><input id="ptext" data-focus maxlength="80" placeholder="예: 생각할 시간 30초만 주셔도 달라질 것 같아요" style="flex:1;min-width:220px"><button class="pri" data-act="addpost">붙이기</button></div></div>';
+  h+='<div class="posts" data-anchor="post-list">'+posts.map(function(o,i){var liked=o.likes.indexOf(ME)>=0;
+    return '<div class="post p'+(i%4+1)+'" data-anchor="post-'+esc(o.id)+'">'+(o.pin?'<div style="font-size:13px;font-weight:700">📌 교수님이 다룰 의견</div>':'')+esc(o.text)+
      '<div class="f"><button data-act="like" data-v="'+o.id+'">'+(liked?'👍 공감함':'👍 공감')+'</button><span>'+o.likes.length+'</span>'+
      (p.role==='professor'?'<button data-act="pin" data-v="'+o.id+'" style="margin-left:auto">'+(o.pin?'고정 해제':'📌 고정')+'</button>':'')+'</div></div>'}).join('')+'</div>';
   return h+'</div></div>';
@@ -1285,15 +1488,15 @@ function mQbox(){
   var p=myP();
   var list=S.qbox.slice().sort(function(a,b){if(!!a.done!==!!b.done)return a.done?1:-1;return b.metoo.length-a.metoo.length||((b.at||0)-(a.at||0))});
   var h=topBar('질문함','학생 → 교수 익명 질문');
-  h+='<div><label class="fl" for="qtext">수업 중 궁금한 것을 익명으로</label><div class="rowf"><input id="qtext" data-focus maxlength="90" placeholder="예: 지금 설명한 부분을 한 번만 더…" style="flex:1;min-width:220px"><button class="pri" data-act="addq">남기기</button></div></div>';
-  h+='<div style="display:flex;flex-direction:column;gap:10px">'+list.map(function(o){var m2=o.metoo.indexOf(ME)>=0;
-    return '<div class="qrow'+(o.done?' done':'')+'"><div class="me"><button class="sm '+(m2?'on':'')+'" data-act="metoo" data-v="'+o.id+'">'+(m2?'✓':'+')+'</button>'+o.metoo.length+'</div>'+
+  h+='<div data-anchor="qbox-input"><label class="fl" for="qtext">수업 중 궁금한 것을 익명으로</label><div class="rowf"><input id="qtext" data-focus maxlength="90" placeholder="예: 지금 설명한 부분을 한 번만 더…" style="flex:1;min-width:220px"><button class="pri" data-act="addq">남기기</button></div></div>';
+  h+='<div style="display:flex;flex-direction:column;gap:10px" data-anchor="qbox-list">'+list.map(function(o){var m2=o.metoo.indexOf(ME)>=0;
+    return '<div class="qrow'+(o.done?' done':'')+'" data-anchor="qbox-'+esc(o.id)+'"><div class="me"><button class="sm '+(m2?'on':'')+'" data-act="metoo" data-v="'+o.id+'">'+(m2?'✓':'+')+'</button>'+o.metoo.length+'</div>'+
      '<div style="flex:1">'+esc(o.text)+(o.done?' <span class="chip">답변함</span>':'')+'<div style="font-size:13.5px;color:var(--faint)">나도 궁금해요 '+o.metoo.length+'명</div></div>'+
      (p.role==='professor'?'<button class="sm" data-act="answered" data-v="'+o.id+'">'+(o.done?'되돌리기':'답변함')+'</button>':'')+'</div>'}).join('')+'</div>';
   return h+'</div></div>';
 }
-
-/* ───────── 처음 쓰는 교수자 가이드 ───────── */
+/* ───────── 처음 쓰는 교수자 가이드 ─────────
+   교수로 처음 들어온 화면에서 한 번 자동으로 뜨고, 그 뒤로는 도움말에서 다시 열 수 있습니다. */
 var COACH=[
   {sel:'#netchip', t:'<b>연결 상태</b><br>「수업 열림」이면 학생이 들어올 수 있어요.'},
   {sel:'[data-act="open"][data-v="board"]', t:'<b>질문은 여기서 엽니다</b><br>칠판 → 질문 열기 → 타이머 시작.'},
@@ -1301,18 +1504,30 @@ var COACH=[
   {sel:'[data-act="help"]', t:'<b>이 안내는 도움말에서 다시 볼 수 있어요.</b>'}
 ];
 function coachOpen(st){ ui.coachStep=st||0; $('#coach').hidden=false; coachDraw() }
-function coachClose(){ var el=$('#coach'); el.hidden=true; el.innerHTML=''; lsSet('bis-coach',1) }
+function coachClose(){
+  var el=$('#coach'), mid=el.querySelector('.mid');
+  if(mid)detachAnchorGuard(mid);
+  el.hidden=true; el.innerHTML=''; lsSet('bis-coach',1);
+}
 function coachDraw(){
   var el=$('#coach'); if(el.hidden)return;
   if(ui.coachStep){ el.innerHTML=coachTour(); return }
+  var oldMid=el.querySelector('.mid'), sc=oldMid?captureScroll(oldMid):null;
+  if(oldMid)detachAnchorGuard(oldMid);
+  var qv=qrTarget();
   el.innerHTML='<div class="mid"><h3>처음이신가요?</h3><p>교수자가 할 일은 세 가지뿐입니다.</p>'+
-   '<ol><li><b>학생에게 주소와 코드를 알려 줍니다.</b> 아래 내용을 단톡방에 올리거나, 칠판 패널의 「빔프로젝터로 크게 띄우기」를 누르세요.</li>'+
+   '<ol data-anchor="coach-steps"><li><b>학생에게 QR·주소·코드를 알려 줍니다.</b> 아래 QR을 띄우거나 단톡방에 올리고, 칠판 패널의 「빔프로젝터로 크게 띄우기」를 누르세요.</li>'+
    '<li><b>칠판에서 질문을 엽니다.</b> 질문 열기 → 타이머 시작. 학생은 익명으로 한 줄을 씁니다.</li>'+
    '<li><b>비슷한 생각 그룹을 초대합니다.</b> 손든 학생을 불러 말로 듣고 「대답 들음」을 누르면 끝입니다.</li></ol>'+
-   '<div class="code"><div class="lb">학생이 들어올 주소</div><div class="v">'+esc(shortAddr())+'</div>'+
+   '<div class="code-wrap" data-anchor="coach-code"><div class="code"><div class="lb">학생이 들어올 주소</div><div class="v">'+esc(shortAddr())+'</div>'+
    '<div class="lb" style="margin-top:10px">수업 코드</div><div class="v">'+esc(ROOM)+'</div></div>'+
+   '<div class="qrframe"><canvas class="qrcanvas sm" width="128" height="128" data-qrsz="128" data-qr="'+esc(qv)+'" aria-label="수업 입장 QR코드"></canvas></div></div>'+
    '<div class="row2" style="margin-top:18px"><button class="pri lg" data-act="coachtour">화면 둘러보기 →</button>'+
    '<button class="lg" data-act="coachclose">바로 시작할게요</button></div></div>';
+  renderAllQRs(el);
+  var newMid=el.querySelector('.mid');
+  if(sc&&newMid)restoreScroll(newMid,sc);
+  if(newMid)attachAnchorGuard(newMid);
 }
 function coachTour(){
   var W=window.innerWidth, H=window.innerHeight, h='', i, node, r, pad=6;
@@ -1332,35 +1547,52 @@ function coachTour(){
 }
 
 function renderStage(){
-  var q=S.q,el=$('#stage');
-  var join='<div class="join"><div class="sm2">학생 입장 · 세 단계면 끝</div>'+
+  var q=S.q, el=$('#stage'), sc=captureScroll(el), qv=qrTarget();
+  var join='<div class="join" data-anchor="stage-join"><div class="qrframe"><canvas class="qrcanvas stage-qr" width="172" height="172" data-qrsz="172" data-qr="'+esc(qv)+'" aria-label="발표 화면 입장 QR코드"></canvas></div>'+
+   '<div class="join-txt"><div class="sm2">학생 입장 · QR 스캔 또는 코드 입력</div>'+
    '<div class="u">① '+esc(shortAddr())+'</div>'+
    '<div class="c">② 코드 '+esc(ROOM)+'</div>'+
-   '<div class="sm2" style="margin-top:8px">③ 「입장하기」 한 번 · 이름·학번 안 받아요</div></div>';
-  if(!q){ el.innerHTML='<div class="sm2">'+esc(S.subject)+'</div><div class="sq">수업에 들어와 주세요</div><div class="srow">'+join+
-    '<div><div class="sm2">들어온 사람</div><div class="big2">'+Object.keys(S.players).length+'</div></div><div style="flex:1"></div><button class="lg" data-act="unstage">닫기</button></div>'; return }
-  el.innerHTML='<div class="sm2">'+esc(q.subject||S.subject)+' · 익명으로 한 줄 답하기</div><div class="sq">'+esc(q.prompt)+'</div>'+
+   '<div class="sm2" style="margin-top:8px">③ 「입장하기」 한 번 · 이름·학번 안 받아요</div></div></div>';
+  if(!q){ el.innerHTML='<div class="sm2" data-anchor="stage-top">'+esc(S.subject)+'</div><div class="sq">수업에 들어와 주세요</div><div class="srow">'+join+
+    '<div><div class="sm2">들어온 사람</div><div class="big2">'+Object.keys(S.players).length+'</div></div><div style="flex:1"></div><button class="lg" data-act="unstage">닫기</button></div>';
+    renderAllQRs(el); restoreScroll(el,sc); attachAnchorGuard(el); return }
+  el.innerHTML='<div class="sm2" data-anchor="stage-top">'+esc(q.subject||S.subject)+' · 익명으로 한 줄 답하기</div><div class="sq">'+esc(q.prompt)+'</div>'+
    '<div class="srow"><div class="big2" data-timer>—</div>'+
    '<div><div class="sm2">도착한 답변</div><div class="big2">'+q.answers.length+'</div></div>'+
    '<div><div class="sm2">🙋 손들기</div><div class="big2">'+q.hands.length+'</div></div>'+
    '<div><div class="sm2">교실 에너지</div><div class="big2">Lv'+energy().lv+'</div></div>'+join+
    '<div style="flex:1"></div><button class="lg" data-act="unstage">닫기</button></div>';
+  renderAllQRs(el);
+  restoreScroll(el,sc);
+  attachAnchorGuard(el);
 }
-function rerender(){
-  captureScroll();
-  if(ui.mode==='board')renderBoardPane();
-  else if(ui.modal)renderModal();
-  if(!$('#stage').hidden)renderStage();
-  renderHud(); renderDock();
-  restoreScroll();
-}
+function rerender(){ if(ui.mode==='board')renderBoardPane(); else if(ui.modal)renderModal(); if(!$('#stage').hidden)renderStage(); renderHud(); renderDock() }
 
 /* ───────── 액션 ───────── */
 document.addEventListener('click',function(e){
+  var j=e.target.closest&&e.target.closest('[data-jump]');
+  if(j){
+    var jk=j.getAttribute('data-jump'), jsc=j.closest('.sheet')||$('#boardwrap');
+    if(jk&&jsc){ e.preventDefault(); scrollToAnchor(jsc,jk); return }
+  }
+  var alink=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(alink){
+    var hk=(alink.getAttribute('href')||'').slice(1), hsc=alink.closest('.sheet')||$('#boardwrap');
+    if(hk&&hsc&&findAnchor(hsc,hk)){ e.preventDefault(); scrollToAnchor(hsc,hk); return }
+  }
   var b=e.target.closest&&e.target.closest('[data-act]'); if(!b)return;
   var a=b.getAttribute('data-act'),v=b.getAttribute('data-v');
   if(a==='close'){closeModal();return}
   if(a==='help'){openModal('help');return}
+  if(a==='qrmodal'){openModal('qr');return}
+  if(a==='qrdown'){downloadQR(qrTarget());return}
+  if(a==='qrreset'){
+    ui.qrCustom='';
+    var qvi=document.getElementById('qrval'); if(qvi)qvi.value=qrDefault();
+    syncAllQRs(); toast('기본 수업 링크로 복원했어요'); return}
+  if(a==='copyqr'){ var qu=qrTarget();
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(qu).then(function(){toast('QR 주소를 복사했어요')},function(){toast(qu)});
+    else toast(qu); return}
   if(a==='coachclose'){coachClose();return}
   if(a==='coachtour'){coachOpen(1);return}
   if(a==='coach'){closeModal();coachOpen();return}
@@ -1381,12 +1613,12 @@ document.addEventListener('click',function(e){
       if(savedState()){ ui.joinRole='professor'; openModal('resume'); return }
       hostHere(false);
     }
-    if(!HOST&&!VIA){
+    if(!HOST&&!VIA){                                  /* 아직 수업이 안 열렸다 — 예약해 둔다 */
       ui.myRole=v; ui.pendingJoin={t:'op',op:'join',a:{nick:ui.nick,look:ui.look,role:v}};
-      toast('교수님이 수업을 열면 자동으로 들어갑니다'); closeModal(); paint({force:true}); return }
+      toast('교수님이 수업을 열면 자동으로 들어갑니다'); closeModal(); paint(); return }
     ui.myRole=v;
     act('join',{nick:ui.nick,look:ui.look,role:v});
-    closeModal(); fit(); paint({force:true});
+    closeModal(); fit(); paint();
     if(v==='professor'&&!lsGet('bis-coach'))setTimeout(coachOpen,500);
     return}
   if(a==='resume'||a==='newclass'){
@@ -1394,14 +1626,14 @@ document.addEventListener('click',function(e){
     else { clearSaved(); S=fresh() }
     hostHere(false); ui.myRole='professor';
     act('join',{nick:ui.nick,look:ui.look,role:'professor'});
-    closeModal(); fit(); paint({force:true});
+    closeModal(); fit(); paint();
     if(!lsGet('bis-coach'))setTimeout(coachOpen,500);
     return}
   if(!joined()){ if(a==='stage'){$('#stage').hidden=false;renderStage()} return }
   if(a==='rolelock'){toast('역할은 입장할 때 한 번만 고릅니다 · 바꾸려면 도움말 → 다른 수업 코드로 나가기');return}
   if(a==='mode'){ui.mode=v==='board'?'board':'map';
     $('#mapwrap').hidden=ui.mode==='board'; $('#boardwrap').hidden=ui.mode!=='board';
-    if(ui.mode==='board'){closeModal();renderBoardPane()}else fit(); paint({force:true}); return}
+    if(ui.mode==='board'){closeModal();renderBoardPane()}else fit(); paint(); return}
   if(a==='open'){ if(ui.mode==='board'&&v==='board'){renderBoardPane();return} openModal(v); return}
   if(a==='react'){react(v);return}
   if(a==='later'){toast('괜찮아요 — 끝까지 익명입니다');return}
@@ -1412,7 +1644,7 @@ document.addEventListener('click',function(e){
   if(a==='qpick'){var t=document.getElementById('qprompt');if(t)t.value=SEEDQ[+v];return}
   if(a==='bots'){ui.bots=!ui.bots; act(ui.bots?'botson':'botsoff'); rerender(); return}
   if(a==='stage'){$('#stage').hidden=false;renderStage();return}
-  if(a==='unstage'){$('#stage').hidden=true;return}
+  if(a==='unstage'){detachAnchorGuard($('#stage'));$('#stage').hidden=true;return}
   if(a==='hist'){openModal('hist');return}
   if(a==='askq'){
     var pr=((document.getElementById('qprompt')||{}).value||'').trim();
@@ -1437,6 +1669,12 @@ document.addEventListener('click',function(e){
   if(a==='metoo'){act('metoo',v);renderModal();return}
   if(a==='answered'){act('answered',v);renderModal();return}
 });
+document.addEventListener('input',function(e){
+  if(e.target&&e.target.id==='qrval'){
+    ui.qrCustom=e.target.value;
+    syncAllQRs();
+  }
+});
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'&&!$('#coach').hidden){coachClose();return}
   if(e.key!=='Enter')return; var t=e.target,b;
@@ -1457,15 +1695,15 @@ window.addEventListener('beforeunload',function(){
   else { if(joined())act('leave'); Transport.toHost({t:'bye'}) }
   Transport.stop(); });
 
-/* 시작 */
-if(!ROOM){ ROOM=''; netSync(); fit(); paint({force:true}); openModal('enter'); }
+/* 시작: 교수 화면이 먼저 방을 잡고, 이미 있으면 학생으로 붙는다 */
+if(!ROOM){ ROOM=''; netSync(); fit(); paint(); openModal('enter'); }
 else { lsSet('bis-room',ROOM);
-  Transport.start(ROOM);
-  Transport.bcSay({k:'whois'});
-  netSync(); fit(); paint({force:true}); openModal('enter'); }
+  Transport.start(ROOM);                        /* 같은 브라우저 + (설정돼 있으면) 다른 기기 */
+  Transport.bcSay({k:'whois'});                 /* 이미 열린 수업이 있나 물어본다 */
+  netSync(); fit(); paint(); openModal('enter'); }
 setTimeout(drawPv,60);
 setInterval(botTick,900);
-setInterval(function(){ if(!isUserScrolling())renderHud() },1500);
+setInterval(function(){renderHud()},1500);
 requestAnimationFrame(loop);
 })();
 </script>
