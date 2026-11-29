@@ -6,7 +6,6 @@
 <title>말하기 전에 · 실시간판</title>
 <meta name="description" content="링크 하나로 바로 들어오는 수업용 익명 한줄 교실">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Press+Start+2P&display=swap">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root{
   --paper:#f4f6ee; --card:#fff; --card2:#fafbf5; --mint:#e6eddf; --ink:#22342c; --muted:#5d6b62; --faint:#8a968d;
@@ -58,9 +57,9 @@ label.fl{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-
 #goto button{position:relative}
 .badge{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;border-radius:999px;background:var(--sig);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px}
 #main{flex:1;min-height:0;display:flex;gap:16px;padding-block:8px 0;overflow:hidden}
-#mapwrap{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:0;overflow:auto}
+#mapwrap{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;overflow-anchor:none}
 canvas#cv{display:block;max-width:100%;height:auto;image-rendering:pixelated;border-radius:12px;border:1px solid var(--line);background:#2f3a33}
-#boardwrap{flex:1;min-width:0;overflow-y:auto;padding-right:4px}
+#boardwrap{flex:1;min-width:0;overflow-y:auto;padding-right:4px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;overflow-anchor:none}
 #dock{flex:none;background:var(--card);border-top:1px solid var(--line);padding-block:10px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #dock .q{font-size:15px;font-weight:500;flex:1;min-width:150px}
 #dock .q em{font-style:normal;color:var(--faint);font-weight:400;font-size:13.5px;display:block}
@@ -68,9 +67,9 @@ canvas#cv{display:block;max-width:100%;height:auto;image-rendering:pixelated;bor
 .react button{font-size:17px;padding:9px 14px;display:flex;align-items:center;gap:7px;line-height:1}
 .react button span{font-size:14px;font-weight:700}
 .react button.hand.on{background:var(--amber);border-color:var(--amber);color:#fff}
-#mask{position:fixed;inset:0;background:rgba(12,18,14,.6);display:grid;place-items:center;padding:16px;z-index:40}
+#mask{position:fixed;inset:0;background:rgba(12,18,14,.6);display:grid;place-items:center;padding:16px;z-index:40;overflow-anchor:none}
 #mask[hidden]{display:none}
-.sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;width:min(620px,100%);max-height:min(88vh,780px);overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;width:min(620px,100%);max-height:min(88vh,780px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;overflow-anchor:none;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .sheet.wide{width:min(880px,100%)}
 .sheet .top{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:15px 18px;display:flex;align-items:center;gap:12px;z-index:2}
 .sheet .top h3{font-size:19px;flex:1}
@@ -142,60 +141,19 @@ canvas#cv{display:block;max-width:100%;height:auto;image-rendering:pixelated;bor
 .conf button{flex:1;padding:12px 8px}
 .look{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card2)}
 .look canvas{width:60px;height:80px;border:0;background:transparent;flex:none}
-.addr{background:var(--mint);border-radius:14px;padding:18px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.addr{background:var(--mint);border-radius:14px;padding:18px;text-align:center}
 .addr .lb{font-size:13px;font-weight:700;color:var(--green2);letter-spacing:.06em}
-.addr .ad{font-size:clamp(18px,3.6vw,26px);font-weight:700;color:var(--green2);word-break:break-all;margin-top:6px;line-height:1.25}
+.addr .ad{font-size:clamp(20px,4.2vw,30px);font-weight:700;color:var(--green2);word-break:break-all;margin-top:6px;line-height:1.25}
 .addr .cd{font-family:var(--px);font-size:clamp(18px,4vw,26px);color:var(--green2);margin-top:10px;letter-spacing:.06em}
-
-/* ── QR 코드 컨테이너 (다크 모드에서도 100% 인식을 위한 Quiet Zone 보장) ── */
-.qr-box{
-  background:#fff;
-  color:#0f1411;
-  padding:12px;
-  border-radius:12px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  margin-top:14px;
-  box-shadow:0 4px 14px rgba(0,0,0,.14);
-  max-width:100%;
-  overflow:hidden
-}
-.qr-box img,.qr-box canvas{display:block;max-width:100%;height:auto}
-.qr-local{
-  background:#fff;
-  color:#22342c;
-  border:1px dashed var(--line);
-  border-radius:12px;
-  padding:12px 14px;
-  font-size:13.5px;
-  line-height:1.5;
-  text-align:center;
-  margin-top:12px;
-  max-width:260px
-}
-
-.stage{position:fixed;inset:0;background:var(--green);z-index:60;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:5vh 5vw;color:#fff;overflow-y:auto}
+.stage{position:fixed;inset:0;background:var(--green);z-index:60;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:6vh 6vw;color:#fff}
 .stage[hidden]{display:none}
-.stage .sq{font-size:clamp(26px,5.5vw,56px);font-weight:700;line-height:1.3}
+.stage .sq{font-size:clamp(28px,6.5vw,62px);font-weight:700;line-height:1.3}
 .stage .sm2{font-size:15px;color:#bcd8c9;letter-spacing:.08em;font-weight:700}
-.stage .srow{display:flex;gap:20px 28px;align-items:center;flex-wrap:wrap}
-.stage .big2{font-family:var(--px);font-size:clamp(24px,5vw,48px);color:#ffe29a}
-.stage .join{background:rgba(255,255,255,.12);border-radius:16px;padding:18px 22px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;max-width:100%}
-.stage .join-info{display:flex;flex-direction:column;min-width:0;flex:1 1 220px}
-.stage .join .u{font-size:clamp(17px,3.2vw,30px);font-weight:700;word-break:break-all;line-height:1.3}
-.stage .join .c{font-family:var(--px);font-size:clamp(16px,3.2vw,28px);color:#ffe29a;margin-top:8px}
-.stage .join .qr-box{margin-top:0;flex:none}
-.stage .join .qr-local{margin-top:10px;text-align:left}
-
-@media (max-width:640px){
-  .stage{padding:20px 16px;justify-content:flex-start;gap:16px}
-  .stage .srow{gap:14px}
-  .stage .join{padding:14px;gap:14px;flex-direction:column;align-items:stretch}
-  .stage .join .qr-box{align-self:center}
-  .qr-box{padding:10px}
-}
-
+.stage .srow{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.stage .big2{font-family:var(--px);font-size:clamp(26px,6vw,54px);color:#ffe29a}
+.stage .join{background:rgba(255,255,255,.12);border-radius:16px;padding:18px 24px}
+.stage .join .u{font-size:clamp(20px,4.6vw,40px);font-weight:700;word-break:break-all}
+.stage .join .c{font-family:var(--px);font-size:clamp(18px,4vw,30px);color:#ffe29a;margin-top:8px}
 .ovl{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(14,20,16,.9);color:#fff;font-size:14px;padding:7px 15px;border-radius:999px;white-space:nowrap;pointer-events:none}
 ol.steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--muted)}
 ol.steps b{color:var(--ink)}
@@ -210,13 +168,13 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;backgrou
 #coach .cal{position:absolute;max-width:280px;font-size:15px;line-height:1.5;color:#f3f7f0;text-shadow:0 1px 4px rgba(0,0,0,.75);pointer-events:none}
 #coach .cal b{color:#9ee7bd}
 #coach .arw{position:absolute;color:#8fe0b4;font-size:20px;line-height:1;pointer-events:none}
-#coach .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);max-height:88vh;overflow-y:auto;
+#coach .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overflow-anchor:none;
   background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
 #coach .mid h3{font-size:21px;margin-bottom:6px}
 #coach .mid>p{font-size:15px;color:var(--muted)}
 #coach .mid ol{margin:15px 0 0;padding-left:1.25em;display:flex;flex-direction:column;gap:11px;font-size:15.5px;color:var(--muted)}
 #coach .mid ol b{color:var(--ink)}
-#coach .code{margin-top:16px;background:var(--mint);border-radius:12px;padding:14px;text-align:center;display:flex;flex-direction:column;align-items:center}
+#coach .code{margin-top:16px;background:var(--mint);border-radius:12px;padding:14px;text-align:center}
 #coach .code .lb{font-size:12.5px;color:var(--green2);font-weight:700;letter-spacing:.04em}
 #coach .code .v{font-family:var(--px);font-size:clamp(13px,2.6vw,19px);color:var(--green);margin-top:7px;word-break:break-all;line-height:1.5}
 #coach .mid .row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -288,71 +246,19 @@ var POOL={0:['책임 주체가 불분명한 게 문제예요','누가 책임지�
  g:['기준이 명확하지 않은 게 문제 같아요','시간이 부족한 게 가장 큰 이유 같아요','소통이 부족한 게 원인 같아요','잘 모르겠어요']};
 var STOP={'그리고':1,'하지만':1,'저는':1,'제가':1,'우리':1,'그냥':1,'정말':1,'너무':1,'조금':1,'같아요':1,'같습니다':1,'생각':1,'합니다':1,'해요':1,'모르겠어':1,'모르겠':1,'있어':1,'없어':1,'한다':1,'된다':1,'대해':1,'위해':1};
 
-/* ───────── 방 주소 ─────────
-   학생은 QR 스캔이나 링크로 들어옵니다.
-   ① QR 코드 스캔  휴대폰 카메라로 스캔하면 ?r=수업코드 링크로 바로 연결
-   ② 수업 링크   …/?r=keystone13  ← 사이버캠퍼스 공지·단톡방에 한 번만 올려두면 끝
-   ③ 주소 + 코드  주소만 치고 들어오면 코드(KEYSTONE13) 입력 화면
-   ④ 다시 오기   한 번 들어온 사람은 주소만 열면 같은 수업으로 자동 입장          */
+/* ───────── 방 주소 ───────── */
 var DEFROOM='KEYSTONE13';
 function roomFromUrl(){ var m=/[?&]r=([A-Za-z0-9\-]+)/.exec(location.search); return m?m[1].toUpperCase():'' }
-var FROM_QR_OR_LINK=!!roomFromUrl();
 var ROOM=roomFromUrl()||lsGet('bis-room')||'';
 function onWeb(){ return location.protocol==='http:'||location.protocol==='https:' }
 function joinUrl(){
   if(!onWeb())return '(인터넷 주소 없음 — SETUP.md 참고)';
-  var targetRoom=ROOM||DEFROOM;
-  return location.origin+location.pathname+'?r='+encodeURIComponent(targetRoom);
-}
+  return location.origin+location.pathname+'?r='+encodeURIComponent(ROOM) }
 function shortAddr(){
   if(!onWeb())return '인터넷에 올려야 합니다';
   var a=(location.host+location.pathname).replace(/\/index\.html$/,'/').replace(/\/$/,'');
   try{ a=decodeURIComponent(a) }catch(e){}
   return a }
-
-/* ───────── QR 코드 렌더링 (캐싱으로 깜빡임 방지) ───────── */
-function qrBoxHTML(size, extraClass){
-  var sz=Number(size)||168;
-  if(!onWeb()){
-    return '<div class="qr-local'+(extraClass?' '+extraClass:'')+'">웹(GitHub Pages 등 HTTPS)에 올리면 QR 코드가 자동 생성됩니다</div>';
-  }
-  return '<div class="qr-box'+(extraClass?' '+extraClass:'')+'" data-qr-box data-qr-size="'+sz+'" style="min-width:'+(sz+24)+'px;min-height:'+(sz+24)+'px"></div>';
-}
-function renderQRs(){
-  var boxes=document.querySelectorAll('[data-qr-box]');
-  if(!boxes.length)return;
-  if(!onWeb()){
-    for(var i=0;i<boxes.length;i++){
-      if(boxes[i].dataset.rendered!=='local'){
-        boxes[i].innerHTML='<span style="font-size:13.5px;color:#22342c;text-align:center">웹(GitHub Pages 등 HTTPS)에 올리면 QR 코드가 자동 생성됩니다</span>';
-        boxes[i].dataset.rendered='local';
-      }
-    }
-    return;
-  }
-  if(typeof QRCode==='undefined')return;
-  var url=joinUrl();
-  for(var j=0;j<boxes.length;j++){
-    var box=boxes[j];
-    var sz=parseInt(box.getAttribute('data-qr-size'),10)||168;
-    var key=url+'|'+sz;
-    if(box.dataset.rendered===key&&box.children.length>0)continue;
-    box.innerHTML='';
-    try{
-      new QRCode(box,{
-        text:url,
-        width:sz,
-        height:sz,
-        colorDark:'#0f1411',
-        colorLight:'#ffffff',
-        correctLevel:QRCode.CorrectLevel.M
-      });
-      box.dataset.rendered=key;
-    }catch(e){
-      box.innerHTML='<span style="font-size:13px;color:#22342c">QR 생성 실패</span>';
-    }
-  }
-}
 
 /* ───────── 상태 (교수 화면이 원본을 들고 있음) ───────── */
 function fresh(){
@@ -368,33 +274,67 @@ function fresh(){
 var S=fresh(), ME='', HOST=false, NET='init', MEP=null;
 var ui={scene:'hall',mode:'map',modal:null,conf:null,sv1:null,sv2:null,bots:false,nick:'',look:null};
 
-/* ───────── 설정 (비워 두어도 됩니다) ─────────
-   비워 두면 가입이 필요 없는 **공개 실시간 서버**로 다른 기기와 연결됩니다.
-   웹에 올리기만 하면 휴대폰도 바로 들어옵니다. 설정할 것이 없습니다.
+/* ───────── 스크롤 보존 상태 ───────── */
+var scrollHoldUntil=0, touchingScroll=false, pendingPaint=false;
+var savedScroll={boardwrap:0,sheet:0,mapwrap:0};
+function markScrolling(ms){
+  scrollHoldUntil=Math.max(scrollHoldUntil,now()+(ms||350));
+}
+function isUserScrolling(){
+  return touchingScroll||now()<scrollHoldUntil;
+}
+function captureScroll(){
+  var bw=$('#boardwrap'), mw=$('#mapwrap'), sh=$('#mask .sheet');
+  if(bw)savedScroll.boardwrap=bw.scrollTop;
+  if(mw)savedScroll.mapwrap=mw.scrollTop;
+  if(sh)savedScroll.sheet=sh.scrollTop;
+}
+function applyScrollNow(){
+  var bw=$('#boardwrap'), mw=$('#mapwrap'), sh=$('#mask .sheet');
+  if(bw&&bw.scrollTop!==savedScroll.boardwrap)bw.scrollTop=savedScroll.boardwrap;
+  if(mw&&mw.scrollTop!==savedScroll.mapwrap)mw.scrollTop=savedScroll.mapwrap;
+  if(sh&&sh.scrollTop!==savedScroll.sheet)sh.scrollTop=savedScroll.sheet;
+}
+function restoreScroll(){
+  applyScrollNow();
+  requestAnimationFrame(function(){
+    applyScrollNow();
+    requestAnimationFrame(applyScrollNow);
+  });
+}
 
-   공개 서버는 누구나 쓰는 무료 서버라 가끔 느리거나 끊길 수 있고, 수업 코드를 아는
-   사람은 내용을 볼 수 있습니다. 더 안정적으로 쓰고 싶으면 아래 두 줄을 채우세요
-   (Supabase · 무료 · 가입 필요). 채우는 방법은 같은 폴더의 SETUP.md 에 있습니다. */
+document.addEventListener('scroll',function(e){
+  var t=e.target;
+  if(t&&t.id==='boardwrap')savedScroll.boardwrap=t.scrollTop;
+  else if(t&&t.id==='mapwrap')savedScroll.mapwrap=t.scrollTop;
+  else if(t&&t.classList&&t.classList.contains('sheet'))savedScroll.sheet=t.scrollTop;
+  markScrolling(320);
+},true);
+document.addEventListener('wheel',function(){ markScrolling(350) },{passive:true});
+document.addEventListener('touchstart',function(){ touchingScroll=true; markScrolling(500) },{passive:true});
+document.addEventListener('touchmove',function(){ touchingScroll=true; markScrolling(500) },{passive:true});
+document.addEventListener('touchend',function(){
+  touchingScroll=false;
+  markScrolling(450);
+  if(pendingPaint){ pendingPaint=false; setTimeout(function(){ if(!isUserScrolling())paint() },380) }
+},{passive:true});
+document.addEventListener('touchcancel',function(){
+  touchingScroll=false;
+  markScrolling(350);
+},{passive:true});
+
+/* ───────── 설정 ───────── */
 var CONFIG={
-  SUPABASE_URL:'',       /* (선택) 예: https://abcdefgh.supabase.co */
-  SUPABASE_ANON_KEY:''   /* (선택) Project Settings → API 의 anon public key */
+  SUPABASE_URL:'',
+  SUPABASE_ANON_KEY:''
 };
 
-/* 가입 없이 쓰는 공개 실시간 서버. 앞에서부터 차례로 시도합니다. */
 var MQ_URLS=['wss://broker.emqx.io:8084/mqtt',
              'wss://broker.hivemq.com:8884/mqtt',
              'wss://test.mosquitto.org:8081/'];
 var MQ_IX=0;
 function mqTopic(r){ return 'bis8/'+String(r).toLowerCase().replace(/[^a-z0-9]/g,'') }
 function mqUsable(){ return typeof mqtt!=='undefined'&&mqtt&&typeof mqtt.connect==='function' }
-
-/* ───────── 전송 계층 ─────────
-   경로는 둘입니다. 호스트는 둘 다로 내보내고, 클라이언트는 호스트가 있는 쪽에 붙습니다.
-   · bc — 같은 브라우저의 다른 창 (BroadcastChannel). 설정도 인터넷도 필요 없음.
-   · sb — 다른 기기 (Supabase Realtime · Broadcast + Presence). 위 CONFIG 를 채우면 켜집니다.
-
-   수업의 원본(S)을 들고 있는 "호스트"는 **교수로 수업을 연 창 하나뿐**입니다.
-   학생 창은 연결이 아무리 늦어도 호스트가 되지 않습니다(각자 따로 수업이 열리는 문제 방지). */
 
 function roomKey(r){ return 'bis8-'+String(r).toLowerCase().replace(/[^a-z0-9]/g,'') }
 function sbUsable(){ return !!(CONFIG.SUPABASE_URL&&CONFIG.SUPABASE_ANON_KEY&&window.supabase&&window.supabase.createClient) }
@@ -539,6 +479,7 @@ var Transport={
   }
 };
 
+/* ── 같은 브라우저 메시지 ── */
 function bcMsg(d){
   if(!d||d.from===TABID)return;
   if(d.k==='host'){
@@ -552,6 +493,7 @@ function bcMsg(d){
   if(d.k==='h2c'&&(d.to===TABID||d.to==='*')){ Transport.bcHostAt=now(); onHostMsg(d.m) }
 }
 
+/* ── 접속자 장부 (호스트) ── */
 function touch(id,via){ var c=clients[id]; if(!c)clients[id]=c={}; c.seen=now(); c.via=via; return c }
 function clientCount(){ var n=0,k; for(k in clients)n++; return n }
 function drop(id){
@@ -592,6 +534,7 @@ function rejoinIfDropped(){
   act('join',{nick:ui.nick,look:ui.look,role:ui.myRole});
 }
 
+/* ── 호스트 선출 ── */
 function hostFound(info){
   if(HOST){
     if(info&&info.tab!==TABID&&(info.since<HOSTSINCE||(info.since===HOSTSINCE&&info.tab<TABID)))demote();
@@ -635,6 +578,7 @@ function hostGone(){
     setTimeout(function(){ if(HOST||Transport.hostVia())return; hostHere(true) },400+Math.random()*600);
 }
 
+/* ── 상태 배포 ── */
 function bcast(m){ Transport.toAll(m) }
 var stTm=null, stAt=0;
 function pushState(){
@@ -661,6 +605,7 @@ function publicState(){
   return o;
 }
 
+/* ── 새로고침 복구 ── */
 function stateKey(){ return 'bis-state-'+ROOM }
 function saveState(){
   if(!HOST||!ROOM)return;
@@ -673,6 +618,7 @@ function savedState(){
 }
 function clearSaved(){ lsSet(stateKey(),null) }
 
+/* ── 상태 표시 ── */
 function netSync(){
   var n;
   if(!ROOM)n='init';
@@ -683,6 +629,7 @@ function netSync(){
   NET=n; renderBar();
 }
 
+/* ── 심장박동 ── */
 setInterval(function(){
   if(!ROOM)return;
   if(HOST){
@@ -698,6 +645,7 @@ setInterval(function(){
   if(Transport.hostVia())attachHost();
 },2500);
 
+/* ── 위치 동기화 ── */
 var lastPL={};
 setInterval(function(){
   if(!HOST||!clientCount())return;
@@ -709,9 +657,10 @@ setInterval(function(){
   if(ch)bcast({t:'pl',p:p});
 },250);
 
+/* ── 보내기 ── */
 function send(msg){ if(HOST){ apply(msg.op,msg.a,'host'); return } if(!Transport.toHost(msg))ui.pendingJoin=msg }
 function flushPending(){ var p=ui.pendingJoin; if(!p)return; ui.pendingJoin=null; send(p);
-  if(ui.modal==='enter')closeModal(); fit(); paint() }
+  if(ui.modal==='enter')closeModal(); fit(); paint({force:true}) }
 
 /* ───────── 동작 (교수 화면에서만 실행) ───────── */
 function apply(op,a,from){
@@ -767,7 +716,7 @@ function apply(op,a,from){
     case 'botsoff': for(i=0;i<12;i++)delete S.players['bot'+i]; break;
     default: return;
   }
-  bump();
+  bump({force:true});
 }
 function act(op,a){ send({t:'op',op:op,a:a}) }
 
@@ -1040,16 +989,17 @@ function snap(el){var o={__f:null};
 function restore(el,o){
   Array.prototype.forEach.call(el.querySelectorAll('input[id],textarea[id],select[id]'),function(n){var d=o[n.id];if(d&&n.value!==d.v)n.value=d.v});
   if(o.__f){var f=el.querySelector('[id="'+o.__f+'"]'),d2=o[o.__f];
-    if(f)try{f.focus();if(d2&&d2.s!=null&&f.setSelectionRange)f.setSelectionRange(d2.s,d2.e)}catch(e){}}}
-function paint(){
-  nrgWatch();
-  renderBar();
-  renderHud();
-  renderDock();
+    if(f&&document.activeElement!==f)try{f.focus({preventScroll:true});if(d2&&d2.s!=null&&f.setSelectionRange)f.setSelectionRange(d2.s,d2.e)}catch(e){try{f.focus()}catch(e2){}}}}
+function paint(opts){
+  var force=!!(opts&&opts.force);
+  if(!force&&isUserScrolling()){ pendingPaint=true; return }
+  pendingPaint=false;
+  captureScroll();
+  nrgWatch(); renderBar(); renderHud(); renderDock();
   if(ui.mode==='board')renderBoardPane();
   if(ui.modal)renderModal();
   if(!$('#stage').hidden)renderStage();
-  renderQRs();
+  restoreScroll();
 }
 function netText(){
   if(NET==='hosting')return ['chip live','● 수업 열림 · '+esc(ROOM)+' · 접속 '+clientCount()+'명'];
@@ -1184,12 +1134,10 @@ function sidePanel(prof){
   var h='<div style="display:flex;flex-direction:column;gap:16px;min-width:0">';
   h+='<div class="panel"><h3>이 수업</h3><div class="kv"><div><b>Lv'+energy().lv+'</b><span>교실 에너지</span></div><div><b>'+n+'</b><span>강의실에 있는 사람</span></div>'+
     (S.q?'<div><b>'+S.q.answers.length+'</b><span>익명 답변</span></div><div><b>'+S.q.hands.length+'</b><span>🙋 손들기</span></div>':'')+'</div></div>';
-  if(prof) h+='<div class="panel"><h3>학생이 들어오는 법 <span class="n">QR · 링크 · 코드</span></h3>'+
-    '<div class="addr"><div class="lb">수업 주소</div><div class="ad">'+esc(shortAddr())+'</div><div class="lb" style="margin-top:12px">수업 코드</div><div class="cd">'+esc(ROOM)+'</div>'+
-    qrBoxHTML(168)+
-    '<div style="font-size:12.5px;color:var(--green2);margin-top:8px">스마트폰 카메라로 QR 스캔 시 바로 입장</div></div>'+
+  if(prof) h+='<div class="panel"><h3>학생이 들어오는 법 <span class="n">3단계</span></h3>'+
+    '<div class="addr"><div class="lb">수업 주소</div><div class="ad">'+esc(shortAddr())+'</div><div class="lb" style="margin-top:12px">수업 코드</div><div class="cd">'+esc(ROOM)+'</div></div>'+
     '<ol class="steps">'+
-     '<li><b>QR 코드를 스캔하거나 링크를 눌러 주세요.</b> 사이버캠퍼스 공지·단톡방에 링크를 올려도 됩니다.</li>'+
+     '<li><b>링크를 한 번 올려 주세요.</b> 사이버캠퍼스 공지나 단톡방에. 누르면 바로 교실입니다.</li>'+
      '<li>링크가 없는 학생은 <b>주소를 치고 수업 코드</b>를 넣습니다.</li>'+
      '<li>닉네임·아바타는 자동입니다. <b>입장하기</b> 한 번이면 끝.</li>'+
     '</ol>'+
@@ -1202,7 +1150,7 @@ function sidePanel(prof){
 function remoteNote(){
   var k=(Transport.kind==='mq')?'공개 실시간 서버':'Supabase';
   if(!onWeb())
-    return '<div class="note warn"><b>지금은 다른 기기가 들어올 수 없습니다.</b><br>웹(GitHub Pages 등 HTTPS)에 올리면 QR 코드가 자동 생성됩니다. <code>SETUP.md</code>의 「배포」를 따라 인터넷 주소를 만들어 주세요.</div>';
+    return '<div class="note warn"><b>지금은 다른 기기가 들어올 수 없습니다.</b><br>파일을 바로 열어서(<code>file://</code>) 쓰는 중이라 나눠줄 주소가 없습니다. <code>SETUP.md</code>의 「배포」를 따라 인터넷 주소를 만들어 주세요.</div>';
   if(Transport.sb==='on')
     return '<div class="note"><b>다른 기기도 들어올 수 있습니다.</b> 지금 접속 '+clientCount()+'명 · '+k+' 연결됨.</div>';
   if(Transport.sb==='connecting')
@@ -1238,13 +1186,18 @@ function histTable(){
      return '<tr><td><b>'+esc((q.prompt||'말로 한 질문').slice(0,26))+'</b></td><td>'+na+'명</td><td><b>'+sp+'명</b></td><td>'+pct(sp,stu)+'%</td><td>'+(q.firstAt?Math.round((q.firstAt-q.startedAt)/1000)+'초':'—')+'</td></tr>'}).join('')+
    '</tbody></table><div class="note" style="margin-top:12px">설문에서 답을 알 때 <b>자발적으로 발언하는 비율은 11%</b>였습니다.</div>';
 }
-function renderBoardPane(){ var el=$('#boardwrap'),keep=snap(el);
-  el.innerHTML='<div style="display:flex;flex-direction:column;gap:16px;padding-bottom:16px">'+boardHTML()+'</div>'; restore(el,keep) }
-function openModal(k){ui.modal=k;renderModal();renderQRs()}
-function closeModal(){ui.modal=null;$('#mask').hidden=true;$('#mask').innerHTML=''}
+function renderBoardPane(){
+  var el=$('#boardwrap'), prevTop=el.scrollTop, keep=snap(el);
+  el.innerHTML='<div style="display:flex;flex-direction:column;gap:16px;padding-bottom:16px">'+boardHTML()+'</div>';
+  el.scrollTop=prevTop;
+  savedScroll.boardwrap=prevTop;
+  restore(el,keep);
+}
+function openModal(k){savedScroll.sheet=0;ui.modal=k;renderModal()}
+function closeModal(){ui.modal=null;savedScroll.sheet=0;$('#mask').hidden=true;$('#mask').innerHTML=''}
 function topBar(t,sub,wide){return '<div class="sheet'+(wide?' wide':'')+'"><div class="top"><h3>'+t+(sub?' <span class="sub">'+sub+'</span>':'')+'</h3><button class="sm" data-act="close">닫기</button></div><div class="in">'}
 function renderModal(){
-  var m=$('#mask'),keep=snap(m),h='';
+  var m=$('#mask'), prevSheet=$('#mask .sheet'), prevTop=prevSheet?prevSheet.scrollTop:savedScroll.sheet, keep=snap(m), h='';
   if(ui.modal==='enter')h=mEnter();
   else if(ui.modal==='resume')h=mResume();
   else if(ui.modal==='help')h=mHelp();
@@ -1254,8 +1207,11 @@ function renderModal(){
   else if(ui.modal==='qbox')h=mQbox();
   else if(ui.modal==='hist')h=topBar('질문 기록','세션 요약',true)+histTable()+'</div></div>';
   else {closeModal();return}
-  m.hidden=false; m.innerHTML=h; restore(m,keep);
-  var f=m.querySelector('[data-focus]'); if(f&&ui.focus!==ui.modal){ui.focus=ui.modal;try{f.focus()}catch(e){}}
+  m.hidden=false; m.innerHTML=h;
+  var nextSheet=$('#mask .sheet');
+  if(nextSheet){ nextSheet.scrollTop=prevTop; savedScroll.sheet=prevTop; }
+  restore(m,keep);
+  var f=m.querySelector('[data-focus]'); if(f&&ui.focus!==ui.modal){ui.focus=ui.modal;try{f.focus({preventScroll:true})}catch(e){try{f.focus()}catch(e2){}}}
 }
 function mEnter(){
   var saved=lsGet('bis-me')||{};
@@ -1266,10 +1222,10 @@ function mEnter(){
     return h+'<p>교수님이 화면에 띄운 <b>수업 코드</b>를 넣으면 바로 들어갑니다.</p>'+
       '<label class="fl" for="rcode">수업 코드</label><input id="rcode" data-focus placeholder="예: KEYSTONE13" value="'+esc(DEFROOM)+'">'+
       '<button class="pri lg" data-act="setroom">들어가기</button>'+
-      '<p style="font-size:13.5px;color:var(--faint)">QR 코드나 수업 링크로 들어왔다면 수업 코드가 자동으로 채워집니다.</p></div></div>';
+      '<p style="font-size:13.5px;color:var(--faint)">링크를 눌러 들어왔다면 이 화면은 건너뜁니다.</p></div></div>';
   }
   var wait=!HOST&&!VIA;
-  h+='<div class="note" style="text-align:center;font-weight:700;font-size:20px;color:var(--green2);background:var(--mint);border-color:var(--green)">수업 '+esc(ROOM)+(FROM_QR_OR_LINK?' · QR/링크로 연결됨':'')+'</div>';
+  h+='<div class="note" style="text-align:center;font-weight:700;font-size:19px">수업 '+esc(ROOM)+'</div>';
   if(wait)h+='<div class="note warn"><b>교수님이 아직 수업을 열지 않았어요.</b><br>아래 버튼을 눌러 두면 <b>수업이 열리는 순간 자동으로 들어갑니다.</b> 이 화면을 켜 두기만 하면 돼요.</div>';
   h+='<div class="look"><canvas id="pv" width="60" height="80"></canvas><div style="flex:1">'+
    '<div style="font-weight:700;font-size:18px">'+esc(nick)+'</div>'+
@@ -1295,10 +1251,9 @@ function mHelp(){
   return topBar('도움말','말하기 전에 · 실시간판')+
    '<p><b>목표:</b> 교수님 질문에 학생이 실제로 <b>말로</b> 대답하게 만드는 것. 아바타와 교실은 얼굴·실명 대신 세우는 완충재입니다.</p>'+
    '<div class="note"><b>학생이 들어오는 법 — 세 단계면 끝납니다</b><br>'+
-     '① 화면이나 빔프로젝터에 뜬 <b>QR 코드를 스캔합니다</b><br>'+
-     '② 교수님이 단톡방·공지에 올려 둔 <b>수업 링크를 클릭합니다</b><br>'+
-     '③ 링크가 없는 경우 <b>주소 + 수업 코드</b>를 입력합니다<br>'+
-     '그다음 자동 배정된 닉네임·아바타를 확인하고 <b>입장하기</b>를 한 번 누르면 끝입니다.<br>'+
+     '① 교수님이 올려 둔 <b>링크를 누릅니다</b>(또는 주소를 치고 <b>수업 코드</b>를 넣습니다)<br>'+
+     '② 닉네임과 아바타가 <b>자동으로</b> 배정됩니다 — 맘에 안 들면 「다시」를 누르면 됩니다<br>'+
+     '③ 큰 버튼 <b>입장하기</b>를 한 번 누릅니다. 끝입니다.<br>'+
      '<b>이름·학번은 묻지 않습니다.</b> 가입도, 앱 설치도 없습니다.</div>'+
    '<div class="note"><b>아직 수업이 안 열렸다면</b><br>「입장 예약하기」를 눌러 두고 화면만 켜 두세요. 교수님이 여는 순간 <b>새로고침 없이</b> 자동으로 들어갑니다.</div>'+
    '<div class="note"><b>수업 순서 (교수)</b><br>① 교수로 수업 열기 — 이 창이 수업의 원본을 들고 있습니다<br>② 칠판 → 질문 열기 → 타이머 시작<br>③ 학생: 한 줄 쓰기 + 확신도 → 「나와 비슷한 생각 N명」 확인<br>④ 교수: 그룹 하나 초대 → 학생 🙋 손들기 → 이름 불러 말로 대답 → 대답 들음 +1<br>⑤ 접수 마감 → 참여 돌아보기 → 질문 기록에서 대답률</div>'+
@@ -1309,7 +1264,7 @@ function mHelp(){
    '<div class="note warn"><b>알아둘 것</b><br>'+
      '· 수업을 여는 것은 <b>교수 화면 하나뿐</b>입니다. 학생 휴대폰은 절대 수업을 열지 않습니다.<br>'+
      '· 교수 창을 새로고침해도 「이어서 하기」로 6시간 안에는 복구됩니다.<br>'+
-     '· 다른 기기에서 QR 스캔이나 링크로 들어오려면 HTTPS 웹 주소에 올려 있어야 합니다(<code>SETUP.md</code>).<br>'+
+     '· 다른 기기에서 들어오려면 인터넷 주소에 올려 있어야 합니다(<code>SETUP.md</code>).<br>'+
      '· 수업 코드를 아는 사람은 누구나 들어올 수 있습니다.</div></div></div>';
 }
 function mPost(){
@@ -1345,20 +1300,17 @@ var COACH=[
   {sel:'#cv', t:'<b>방향키·WASD로 이동, Space로 강의실 입장</b><br>휴대폰은 화면을 탭하세요.'},
   {sel:'[data-act="help"]', t:'<b>이 안내는 도움말에서 다시 볼 수 있어요.</b>'}
 ];
-function coachOpen(st){ ui.coachStep=st||0; $('#coach').hidden=false; coachDraw(); renderQRs() }
+function coachOpen(st){ ui.coachStep=st||0; $('#coach').hidden=false; coachDraw() }
 function coachClose(){ var el=$('#coach'); el.hidden=true; el.innerHTML=''; lsSet('bis-coach',1) }
 function coachDraw(){
   var el=$('#coach'); if(el.hidden)return;
   if(ui.coachStep){ el.innerHTML=coachTour(); return }
-  var codeRoom=ROOM||DEFROOM;
   el.innerHTML='<div class="mid"><h3>처음이신가요?</h3><p>교수자가 할 일은 세 가지뿐입니다.</p>'+
-   '<ol><li><b>학생에게 주소·QR·코드를 알려 줍니다.</b> QR을 스캔하게 하거나, 칠판 패널의 「빔프로젝터로 크게 띄우기」를 누르세요.</li>'+
+   '<ol><li><b>학생에게 주소와 코드를 알려 줍니다.</b> 아래 내용을 단톡방에 올리거나, 칠판 패널의 「빔프로젝터로 크게 띄우기」를 누르세요.</li>'+
    '<li><b>칠판에서 질문을 엽니다.</b> 질문 열기 → 타이머 시작. 학생은 익명으로 한 줄을 씁니다.</li>'+
    '<li><b>비슷한 생각 그룹을 초대합니다.</b> 손든 학생을 불러 말로 듣고 「대답 들음」을 누르면 끝입니다.</li></ol>'+
    '<div class="code"><div class="lb">학생이 들어올 주소</div><div class="v">'+esc(shortAddr())+'</div>'+
-   '<div class="lb" style="margin-top:10px">수업 코드</div><div class="v">'+esc(codeRoom)+'</div>'+
-   qrBoxHTML(150)+
-   '<div style="font-size:12.5px;color:var(--green2);margin-top:8px">QR 스캔으로 바로 접속</div></div>'+
+   '<div class="lb" style="margin-top:10px">수업 코드</div><div class="v">'+esc(ROOM)+'</div></div>'+
    '<div class="row2" style="margin-top:18px"><button class="pri lg" data-act="coachtour">화면 둘러보기 →</button>'+
    '<button class="lg" data-act="coachclose">바로 시작할게요</button></div></div>';
 }
@@ -1381,11 +1333,10 @@ function coachTour(){
 
 function renderStage(){
   var q=S.q,el=$('#stage');
-  var join='<div class="join">'+qrBoxHTML(240)+
-   '<div class="join-info"><div class="sm2">학생 입장 · QR 스캔 또는 세 단계</div>'+
-   '<div class="u">① QR 스캔 또는 '+esc(shortAddr())+'</div>'+
-   '<div class="c">② 코드 '+esc(ROOM||DEFROOM)+'</div>'+
-   '<div class="sm2" style="margin-top:8px">③ 「입장하기」 한 번 · 이름·학번 안 받아요</div></div></div>';
+  var join='<div class="join"><div class="sm2">학생 입장 · 세 단계면 끝</div>'+
+   '<div class="u">① '+esc(shortAddr())+'</div>'+
+   '<div class="c">② 코드 '+esc(ROOM)+'</div>'+
+   '<div class="sm2" style="margin-top:8px">③ 「입장하기」 한 번 · 이름·학번 안 받아요</div></div>';
   if(!q){ el.innerHTML='<div class="sm2">'+esc(S.subject)+'</div><div class="sq">수업에 들어와 주세요</div><div class="srow">'+join+
     '<div><div class="sm2">들어온 사람</div><div class="big2">'+Object.keys(S.players).length+'</div></div><div style="flex:1"></div><button class="lg" data-act="unstage">닫기</button></div>'; return }
   el.innerHTML='<div class="sm2">'+esc(q.subject||S.subject)+' · 익명으로 한 줄 답하기</div><div class="sq">'+esc(q.prompt)+'</div>'+
@@ -1396,12 +1347,12 @@ function renderStage(){
    '<div style="flex:1"></div><button class="lg" data-act="unstage">닫기</button></div>';
 }
 function rerender(){
+  captureScroll();
   if(ui.mode==='board')renderBoardPane();
   else if(ui.modal)renderModal();
   if(!$('#stage').hidden)renderStage();
-  renderHud();
-  renderDock();
-  renderQRs();
+  renderHud(); renderDock();
+  restoreScroll();
 }
 
 /* ───────── 액션 ───────── */
@@ -1432,10 +1383,10 @@ document.addEventListener('click',function(e){
     }
     if(!HOST&&!VIA){
       ui.myRole=v; ui.pendingJoin={t:'op',op:'join',a:{nick:ui.nick,look:ui.look,role:v}};
-      toast('교수님이 수업을 열면 자동으로 들어갑니다'); closeModal(); paint(); return }
+      toast('교수님이 수업을 열면 자동으로 들어갑니다'); closeModal(); paint({force:true}); return }
     ui.myRole=v;
     act('join',{nick:ui.nick,look:ui.look,role:v});
-    closeModal(); fit(); paint();
+    closeModal(); fit(); paint({force:true});
     if(v==='professor'&&!lsGet('bis-coach'))setTimeout(coachOpen,500);
     return}
   if(a==='resume'||a==='newclass'){
@@ -1443,15 +1394,15 @@ document.addEventListener('click',function(e){
     else { clearSaved(); S=fresh() }
     hostHere(false); ui.myRole='professor';
     act('join',{nick:ui.nick,look:ui.look,role:'professor'});
-    closeModal(); fit(); paint();
+    closeModal(); fit(); paint({force:true});
     if(!lsGet('bis-coach'))setTimeout(coachOpen,500);
     return}
-  if(!joined()){ if(a==='stage'){$('#stage').hidden=false;renderStage();renderQRs()} return }
+  if(!joined()){ if(a==='stage'){$('#stage').hidden=false;renderStage()} return }
   if(a==='rolelock'){toast('역할은 입장할 때 한 번만 고릅니다 · 바꾸려면 도움말 → 다른 수업 코드로 나가기');return}
   if(a==='mode'){ui.mode=v==='board'?'board':'map';
     $('#mapwrap').hidden=ui.mode==='board'; $('#boardwrap').hidden=ui.mode!=='board';
-    if(ui.mode==='board'){closeModal();renderBoardPane()}else fit(); paint(); return}
-  if(a==='open'){ if(ui.mode==='board'&&v==='board'){renderBoardPane();renderQRs();return} openModal(v); return}
+    if(ui.mode==='board'){closeModal();renderBoardPane()}else fit(); paint({force:true}); return}
+  if(a==='open'){ if(ui.mode==='board'&&v==='board'){renderBoardPane();return} openModal(v); return}
   if(a==='react'){react(v);return}
   if(a==='later'){toast('괜찮아요 — 끝까지 익명입니다');return}
   if(a==='conf'){ui.conf=+v;rerender();return}
@@ -1460,7 +1411,7 @@ document.addEventListener('click',function(e){
   if(a==='sv2'){ui.sv2=+v;rerender();return}
   if(a==='qpick'){var t=document.getElementById('qprompt');if(t)t.value=SEEDQ[+v];return}
   if(a==='bots'){ui.bots=!ui.bots; act(ui.bots?'botson':'botsoff'); rerender(); return}
-  if(a==='stage'){$('#stage').hidden=false;renderStage();renderQRs();return}
+  if(a==='stage'){$('#stage').hidden=false;renderStage();return}
   if(a==='unstage'){$('#stage').hidden=true;return}
   if(a==='hist'){openModal('hist');return}
   if(a==='askq'){
@@ -1500,21 +1451,21 @@ function drawPv(){
   r(-4,-13,8,3,L.h); r(-4,-11,8,6,'#f1d2b4'); r(-2,-9,1,1,'#3a3027'); r(1,-9,1,1,'#3a3027');
   r(-4,-6,8,5,L.b); r(-4,-1,3,2,'#2f3545'); r(1,-1,3,2,'#2f3545');
 }
-window.addEventListener('resize',function(){fit();coachDraw();renderQRs()});
+window.addEventListener('resize',function(){fit();coachDraw()});
 window.addEventListener('beforeunload',function(){
   if(HOST){ Transport.bcSay({k:'hostbye'}); Transport.toAll({t:'bye'}) }
   else { if(joined())act('leave'); Transport.toHost({t:'bye'}) }
   Transport.stop(); });
 
-/* 시작: 교수 화면이 먼저 방을 잡고, 이미 있으면 학생으로 붙는다 */
-if(!ROOM){ ROOM=''; netSync(); fit(); paint(); openModal('enter'); }
+/* 시작 */
+if(!ROOM){ ROOM=''; netSync(); fit(); paint({force:true}); openModal('enter'); }
 else { lsSet('bis-room',ROOM);
   Transport.start(ROOM);
   Transport.bcSay({k:'whois'});
-  netSync(); fit(); paint(); openModal('enter'); }
-setTimeout(function(){ drawPv(); renderQRs() },60);
+  netSync(); fit(); paint({force:true}); openModal('enter'); }
+setTimeout(drawPv,60);
 setInterval(botTick,900);
-setInterval(function(){renderHud()},1500);
+setInterval(function(){ if(!isUserScrolling())renderHud() },1500);
 requestAnimationFrame(loop);
 })();
 </script>
